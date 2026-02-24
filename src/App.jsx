@@ -1,23 +1,38 @@
-import { Button, Card } from "flowbite-react";
+/* import { Flowbite } from "flowbite-react";
+ */import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+// Ajusta estas rutas según dónde hayas movido los archivos
+import Sidebar from "./components/Menus/Navbar";
+import Home from "./pages/Home";
+import Pokedex from "./pages/Pokedex";
+import Error404 from "./pages/errors/Error404";
+import ScrollTop from "./components/Functions/ScrollTop";
+import CardDetail from "./components/PokemonCard/CardDetail";
 
 function App() {
-
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4">
-      <Card className="max-w-sm">
-        <h5 className="text-2xl font-bold tracking-tight text-gray-900">
-          Pokédex Migrada
-        </h5>
-        <p className="font-normal text-gray-700">
-          Si ves este botón azul y esta tarjeta con bordes redondeados, 
-          ¡Vite + Tailwind 4 + Flowbite están funcionando!
-        </p>
-        <Button color="blue">
-          Probar botón de Flowbite
-        </Button>
-      </Card>
-    </div>
-  )
+
+    <Router>
+      <main className="min-h-screen w-full dark:bg-slate-900 bg-gray-100">
+        <header>
+          {/* Menus probablemente contiene tu Navbar lateral o superior */}
+          <Sidebar />
+        </header>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/pokedex" element={<Pokedex />} />
+          <Route path="/pokemon/:id" element={<CardDetail />} />
+
+          {/* Es mejor manejar el 404 con un path="*" para capturar cualquier ruta no definida */}
+          <Route path="*" element={<Error404 />} />
+        </Routes>
+      </main>
+
+      {/* Componente de utilidad para volver arriba */}
+      <ScrollTop />
+    </Router>
+
+  );
 }
 
-export default App
+export default App;

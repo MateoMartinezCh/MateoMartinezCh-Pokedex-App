@@ -1,0 +1,10 @@
+const BASE_URL = "https://pokeapi.co/api/v2";
+
+export const fetchPokemonById = async (id) => {
+	const response = await fetch(`${BASE_URL}/pokemon/${id}`);
+
+	if (!response.ok) {
+		throw new Error("Failed to fetch Pokemon");
+	}
+	return response.json();
+};
