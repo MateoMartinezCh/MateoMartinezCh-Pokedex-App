@@ -978,11 +978,7 @@ function CardDetail() {
 						</h1>
 						<p className="dark:text-gray-700 font-extrabold text-6xl">
 							#
-							{pokemonCard.id < 10
-								? "00" + pokemonCard.id
-								: pokemonCard.id < 100
-									? "0" + pokemonCard.id
-									: pokemonCard.id}
+							{String(pokemonCard.id).padStart(4, "0")}
 						</p>
 					</div>
 					<div className="flex flex-col dark:text-gray-100">

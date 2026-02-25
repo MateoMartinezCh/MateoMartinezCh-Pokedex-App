@@ -17,7 +17,7 @@ const ListCards = () => {
           <h1 className="my-4 text-4xl font-bold tracking-tight leading-none text-gray-900 lg:mb-6 md:text-5xl xl:text-6xl dark:text-white">
             Collecting data...
           </h1>
-          <p class="font-light text-gray-500 md:text-lg xl:text-xl dark:text-gray-400">
+          <p className="font-light text-gray-500 md:text-lg xl:text-xl dark:text-gray-400">
             Wait while we hunt the pokemons :)
           </p>
         </div>
@@ -29,7 +29,6 @@ const ListCards = () => {
     <>
       {/* List cards */}
       <div className="px-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 pt-26">
-        {console.log(pokemonList)}
         {pokemonList.map((pokemon) => (
 
           < Card key={pokemon.id + pokemon.name} pokemonid={pokemon.name} />
@@ -37,20 +36,20 @@ const ListCards = () => {
       </div>
 
       {/* Pagination */}
-      <section class="flex items-center">
-        <div class="w-full p-4">
-          <div class="relative overflow-hidden bg-white rounded-xl shadow-md dark:bg-gray-800">
+      <section className="flex items-center">
+        <div className="w-full p-4">
+          <div className="relative overflow-hidden bg-white rounded-xl shadow-md dark:bg-gray-800">
             <nav
-              class="flex flex-col items-start justify-between p-4 pr-14 space-y-3 md:flex-row md:items-center md:space-y-0"
+              className="flex flex-col items-start justify-between p-4 pr-14 space-y-3 md:flex-row md:items-center md:space-y-0"
               aria-label="Table navigation"
             >
-              <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
+              <span className="text-sm font-normal text-gray-500 dark:text-gray-400">
                 Showing{" "}
-                <span class="font-semibold text-gray-900 dark:text-white">
+                <span className="font-semibold text-gray-900 dark:text-white">
                   {pokemonList.length * page +1}-{pokemonList.length * (page + 1)}
                 </span>{" "}
                 of{" "}
-                <span class="font-semibold text-gray-900 dark:text-white">
+                <span className="font-semibold text-gray-900 dark:text-white">
                   {totalResults}
                 </span>
               </span>

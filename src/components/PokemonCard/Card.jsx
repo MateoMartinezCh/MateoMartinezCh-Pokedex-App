@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import { AiFillStar } from "react-icons/ai";
 import { formatPokemonTypes, getTypeStyles } from "../../utils/pokemonUtils";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { usePokemon } from "../../hooks/usePokemon";
+import shinySound from "../../assets/sounds/shiny.mp3"
 
 function Card({ pokemonid }) {
 	/* 
@@ -10,7 +11,11 @@ function Card({ pokemonid }) {
 	Tengo que arreglar el skeleton, se ve bien mientras no ha cargado pero una vez que carga da saltos porque no ha terminado de renderizar la imagen
 	 */
 	const { pokemon } = usePokemon(pokemonid)
+
 	const [showShiny, setShowShiny] = useState(false)
+
+	const audioRef = useRef(null)
+
 	if (!pokemon) {
 		return (
 			<div className="relative p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
@@ -39,7 +44,6 @@ function Card({ pokemonid }) {
 			</div>
 		);
 	}
-	console.log(pokemon);
 
 
 	const baseImage = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/"
@@ -47,23 +51,38 @@ function Card({ pokemonid }) {
 	const image = showShiny ? `${baseImage}shiny/${pokemon.id}.png` : `${baseImage}${pokemon.id}.png`
 	// If we don't have the data, we show a loading message
 	const { priType, secType } = formatPokemonTypes(pokemon.types)
+	const handleToggleShiny = () => {
+		setShowShiny(!showShiny)
+		if (showShiny !== true) {
+			if (audioRef.current) {
+				audioRef.current.currentTime = 0;
+				audioRef.current.volume = 0.2;
+				audioRef.current.play();
+			}
+		}
+
+	}
 
 	// We return the Card of the pokemon with the details
 	return (
 		<div className="relative p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
 			<div className="flex justify-between">
 				<span className="text-2xl font-bold text-gray-400">
-					#{String(pokemon.id).padStart(3, "0")}
+					#{String(pokemon.id).padStart(4, "0")}
 				</span>
 
 				<AiFillStar
-					onClick={() => setShowShiny(!showShiny)}
-					className="w-6 h-6 cursor-pointer hover:text-yellow-400"
+					onClick={handleToggleShiny}
+					className={`w-6 h-6 cursor-pointer transition-all duration-300 ${showShiny
+						? "text-yellow-400 scale-125"
+						: "text-gray-400 hover:text-yellow-400"
+						}`}
 				/>
+				<audio src={shinySound} ref={audioRef} />
 			</div>
 
 			<Link to={`/pokemon/${pokemon.id}`} className="relative mb-2">
-				<div className="flex justify-center items-center relative">
+				<div className="relative flex justify-center items-center ">
 
 					<img src={image} alt={pokemon.name} className="z-10 select-none" />
 					<img
@@ -79,12 +98,12 @@ function Card({ pokemonid }) {
 			</h2>
 
 			<div className="flex justify-center gap-2 mt-2">
-				<span className={`px-3 py-1 rounded ${getTypeStyles(priType)}`}>
+				<span className={`leading-none me-2 text-xs font-medium mr-2 px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(priType)}`}>
 					{priType}
 				</span>
 
 				{secType && (
-					<span className={`px-3 py-1 rounded ${getTypeStyles(secType)}`}>
+					<span className={`leading-none me-2 text-xs font-medium mr-2 px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(secType)}`}>
 						{secType}
 					</span>
 				)}
