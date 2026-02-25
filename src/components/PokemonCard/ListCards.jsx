@@ -1,36 +1,15 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Card from "./Card";
 import { TbPokeball } from "react-icons/tb";
+import { usePokemonList } from "../../hooks/usePokemonList";
 
 const ListCards = () => {
-  const [pokemonList, setPokemonList] = useState(null);
-  const [totalResults, setTotalResults] = useState(0);
-  const [currentPage, setCurrentPage] = useState(0);
-  const [prevPageUrl, setPrevPageUrl] = useState(""); // Estado para almacenar la URL de la página anterior
-  const [nextPageUrl, setNextPageUrl] = useState("");
+  const [page, setPage] = useState(0)
 
-  // Nos conectamos a la api para recoger los datos en JSON
-  useEffect(() => {
-    const offset = currentPage * 20;
-    fetch(`https://pokeapi.co/api/v2/pokemon?offset=${offset}&limit=20`)
-      .then((response) => response.json())
-      .then((data) => {
-        setPokemonList(data.results);
-        setTotalResults(data.count);
-        setPrevPageUrl(data.previous);
-        setNextPageUrl(data.next);
-      });
-  }, [currentPage]);
+  const { pokemonList, totalResults, loading } = usePokemonList(page)
 
-  const loadPrevPage = () => {
-    setCurrentPage(currentPage - 1);
-  };
 
-  const loadNextPage = () => {
-    setCurrentPage(currentPage + 1);
-  };
-
-  if (!pokemonList) {
+  if (loading) {
     return (
       <section className="absolute h-screen left-0 right-0 pt-52 top-0 ps-40">
         <div className="py-8 px-4 flex flex-col items-center text-center lg:py-16 lg:px-12">
@@ -50,8 +29,10 @@ const ListCards = () => {
     <>
       {/* List cards */}
       <div className="px-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 pt-26">
-        {pokemonList.map((pokemon, key) => (
-          <Card id={key} pokemonId={pokemon.name} />
+        {console.log(pokemonList)}
+        {pokemonList.map((pokemon) => (
+
+          < Card key={pokemon.id + pokemon.name} pokemonid={pokemon.name} />
         ))}
       </div>
 
@@ -66,7 +47,7 @@ const ListCards = () => {
               <span class="text-sm font-normal text-gray-500 dark:text-gray-400">
                 Showing{" "}
                 <span class="font-semibold text-gray-900 dark:text-white">
-                  1-{pokemonList.length}
+                  {pokemonList.length * page +1}-{pokemonList.length * (page + 1)}
                 </span>{" "}
                 of{" "}
                 <span class="font-semibold text-gray-900 dark:text-white">
@@ -74,24 +55,22 @@ const ListCards = () => {
                 </span>
               </span>
               <div className="inline-flex">
-                {prevPageUrl && (
+                {page > 0 && (
                   <button
-                    onClick={loadPrevPage}
+                    onClick={() => setPage(page - 1)}
                     type="button"
                     className="py-2.5 px-5 mr-2 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
                   >
                     Previus
                   </button>
                 )}
-                {nextPageUrl && (
-                  <button
-                    onClick={loadNextPage}
-                    type="button"
-                    className="py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
-                  >
-                    Next
-                  </button>
-                )}
+                <button
+                  onClick={() => setPage(page + 1)}
+                  type="button"
+                  className="py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+                >
+                  Next
+                </button>
               </div>
             </nav>
           </div>

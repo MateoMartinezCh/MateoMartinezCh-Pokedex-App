@@ -26,9 +26,8 @@ export const getTypeStyles = (type) => {
 export const capitalize = (str) => str.charAt(0).toUpperCase() + str.slice(1);
 export const formatPokemonTypes = (typesArray) => {
 	const types = typesArray.map((t) => t.type.name);
+	const priType = capitalize(types[0]);
+	const secType = types[1] ? capitalize(types[1]) : null;
 
-	const primary = capitalize(types[0]);
-	const secondary = types[1] ? capitalize(types[1]) : null;
-
-	return { primary, secondary };
+	return { priType, secType };
 };
