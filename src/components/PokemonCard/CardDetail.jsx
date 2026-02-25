@@ -1,35 +1,29 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 // Icons
 import { Link, useParams } from "react-router-dom";
-import { FaWeightHanging, FaRulerVertical, FaStar } from "react-icons/fa";
+import { FaWeightHanging, FaRulerVertical } from "react-icons/fa";
 import { BiCategory } from "react-icons/bi";
-import { getTypeStyles } from "../../utils/pokemonUtils";
+import { formatPokemonTypes, getTypeStyles } from "../../utils/pokemonUtils";
+import { usePokemon } from "../../hooks/usePokemon";
+import { useShiny } from "../../hooks/useShiny";
+import ShinyStarButton from "./ShinyStarButton";
+import ShinyEffect from "./ShinyEffect";
+import { useWeaknesses } from "../../hooks/useWeaknesses";
 
 function CardDetail() {
 	// State to store the data and the species of the Pokemon
-	const [pokemonCard, setPokemonCard] = useState(null);
 	const [pokemonSpecies, setPokemonSpecies] = useState(null);
-	const [weaknesses, setWeaknesses] = useState([]);
 	const [evolutionChain, setEvolutionChain] = useState([]);
-	const [isHidden1, setIsHidden1] = useState(false);
-	const [isHidden2, setIsHidden2] = useState(true);
-	const [color, setColor] = useState("#4B5563");
-	const [clicked, setClicked] = useState(false);
+
 
 	// States to store the search data by the ID parameter
 	let params = useParams();
 	const pokemonID = params.id;
 
 	// We connect to the api to collect the data in JSON
-	useEffect(() => {
-		fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonID}`)
-			.then((response) => response.json())
-			.then((data) => {
-				setPokemonCard(data);
-			});
-	}, [pokemonID]);
+	const { pokemon: pokemonCard } = usePokemon(pokemonID)
 
+	const { showShiny, showShinyEffect, handleToggleShiny } = useShiny()
 	useEffect(() => {
 		if (pokemonCard) {
 			fetch(pokemonCard.species.url)
@@ -50,117 +44,15 @@ function CardDetail() {
 				.catch((error) => console.error(error));
 		}
 	}, [pokemonSpecies]);
-	/**
-	 ** Pokemon Type Rules to Print or not the type weaknes
-	 *
-	 *? If the pokemon only have One Type -> Print All weaknesses
-	 *
-	 *? If the pokemon have 2 types :
-	 *
-	 *! If the attacker type is super efective to both pokemon types -> Print the attacker type
-	 *
-	 *! If the attacker type is super efective to one and is not super efective to the other but is not weak aganist -> Print the attacker type
-	 *
-	 *! If the attacker type is super efective to one and week aganist the other -> Don't print the attacker type
-	 */
-	useEffect(() => {
-		axios
-			.get(`https://pokeapi.co/api/v2/pokemon/${pokemonID}`)
-			.then((response) => {
-				const types = response.data.types.map((type) => type.type.name);
-				if (types.length === 1) {
-					axios
-						.get(`https://pokeapi.co/api/v2/type/${types[0]}`)
-						.then((response) => {
-							const weaknesses =
-								response.data.damage_relations.double_damage_from.map(
-									(weakness) => weakness.name
-								);
-							setWeaknesses(
-								weaknesses.filter(
-									(weakness) =>
-										!response.data.damage_relations.no_damage_from
-											.map((noDamage) => noDamage.name)
-											.includes(weakness) &&
-										!response.data.damage_relations.half_damage_from
-											.map((halfDamage) => halfDamage.name)
-											.includes(weakness)
-								)
-							);
-						})
-						.catch((error) => console.log(error));
-				} else {
-					axios
-						.get(`https://pokeapi.co/api/v2/type/${types[0]}`)
-						.then((response1) => {
-							axios
-								.get(`https://pokeapi.co/api/v2/type/${types[1]}`)
-								.then((response2) => {
-									const weaknesses1 =
-										response1.data.damage_relations.double_damage_from.map(
-											(weakness) => weakness.name
-										);
-									const weaknesses2 =
-										response2.data.damage_relations.double_damage_from.map(
-											(weakness) => weakness.name
-										);
-									const bothTypesWeaknesses = weaknesses1
-										.filter((weakness) => weaknesses2.includes(weakness))
-										.filter(
-											(weakness) =>
-												!response1.data.damage_relations.no_damage_from
-													.map((noDamage) => noDamage.name)
-													.includes(weakness) &&
-												!response2.data.damage_relations.no_damage_from
-													.map((noDamage) => noDamage.name)
-													.includes(weakness) &&
-												!response1.data.damage_relations.half_damage_from
-													.map((halfDamage) => halfDamage.name)
-													.includes(weakness) &&
-												!response2.data.damage_relations.half_damage_from
-													.map((halfDamage) => halfDamage.name)
-													.includes(weakness)
-										);
-									const superEffective1Weaknesses = weaknesses1
-										.filter((weakness) => !weaknesses2.includes(weakness))
-										.filter(
-											(weakness) =>
-												!response1.data.damage_relations.no_damage_from
-													.map((noDamage) => noDamage.name)
-													.includes(weakness) &&
-												!response2.data.damage_relations.half_damage_from
-													.map((halfDamage) => halfDamage.name)
-													.includes(weakness)
-										);
-									const superEffective2Weaknesses = weaknesses2
-										.filter((weakness) => !weaknesses1.includes(weakness))
-										.filter(
-											(weakness) =>
-												!response2.data.damage_relations.no_damage_from
-													.map((noDamage) => noDamage.name)
-													.includes(weakness) &&
-												!response1.data.damage_relations.half_damage_from
-													.map((halfDamage) => halfDamage.name)
-													.includes(weakness)
-										);
-									const weaknesses = [
-										...bothTypesWeaknesses,
-										...superEffective1Weaknesses,
-										...superEffective2Weaknesses,
-									];
-									setWeaknesses(weaknesses);
-								})
-								.catch((error) => console.log(error));
-						})
-						.catch((error) => console.log(error));
-				}
-			})
-			.catch((error) => console.log(error));
-	}, [pokemonID]);
+
 	// Si no tenemos los datos, mostramos un mensaje de carga
+	const weaknesses = useWeaknesses(pokemonCard?.types || []);
+
 	if (!pokemonCard) {
 		return <p>No pokemon detail</p>;
 	}
+
+	const { priType, secType } = formatPokemonTypes(pokemonCard.types);
 	const pokemonImage =
 		"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/" +
 		pokemonCard.id +
@@ -169,16 +61,6 @@ function CardDetail() {
 		"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/" +
 		pokemonCard.id +
 		".png";
-	const toggleDivs = () => {
-		if (!clicked) {
-			setColor("#FFFF00");
-		} else {
-			setColor("#4B5563");
-		}
-		setIsHidden1(!isHidden1);
-		setIsHidden2(!isHidden2);
-		setClicked(!clicked);
-	};
 	// Get the description
 	let description = "";
 	if (pokemonSpecies && pokemonSpecies.flavor_text_entries.length > 0) {
@@ -261,31 +143,6 @@ function CardDetail() {
 		}
 
 		return <div className="grid grid-cols-6 gap-4">{statElements}</div>;
-	}
-	// We keep the types of pokemon that there are (two maximum)
-	const types = pokemonCard.types.map((type) => type.type.name);
-
-	const priType = types[0].charAt(0).toUpperCase().concat(types[0].slice(1));
-	const secType = types[1] ? types[1].charAt(0).toUpperCase().concat(types[1].slice(1)) : null;
-	// We keep the weaknesses of pokemon that there are (eight maximum)
-	const weakTypes = weaknesses.map((weakness) => weakness);
-
-	// We take out the weaknesses of each pokemon
-	function PrintWeaknesses(weakTypes) {
-		const weaknessesDiv = [];
-
-		weakTypes.forEach((element) => {
-			element = element.charAt(0).toUpperCase() + element.slice(1)
-			weaknessesDiv.push(
-				<div
-					className={`leading-none me-2 text-xs font-medium px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(element)}`}
-				>
-					{element}
-				</div>
-			);
-		});
-
-		return <>{weaknessesDiv}</>;
 	}
 
 	// We get the image of the pokemon depending on its evolution
@@ -932,44 +789,25 @@ function CardDetail() {
 							</svg>
 							<span className="sr-only">Back</span>
 						</Link>
-						<FaStar
-							onClick={toggleDivs}
-							className="transition text-4xl cursor-pointer"
-							style={{ color: color }}
+						<ShinyStarButton
+							showShiny={showShiny}
+							onToggle={handleToggleShiny}
+							className="text-3xl"
 						/>
 					</div>
-					<img
-						src={pokemonImage}
-						alt={pokemonCard.name}
-						className={
-							isHidden1
-								? "hidden absolute top-0 blur-md z-0 select-none"
-								: "absolute top-0 blur-md z-0 select-none"
-						}
-					/>
-					<img
-						src={pokemonImage}
-						alt={pokemonCard.name}
-						className={
-							isHidden1 ? "hidden z-10 select-none" : "z-10 select-none"
-						}
-					/>
-					<img
-						src={pokemonShinyImage}
-						alt={pokemonCard.name}
-						className={
-							isHidden2
-								? "hidden absolute top-0 blur-md z-0 select-none"
-								: "absolute top-0 blur-md z-0 select-none"
-						}
-					/>
-					<img
-						src={pokemonShinyImage}
-						alt={pokemonCard.name}
-						className={
-							isHidden2 ? "hidden z-10 select-none" : "z-10 select-none"
-						}
-					/>
+					<div className="relative flex justify-center items-center">
+						<img
+							src={showShiny ? pokemonShinyImage : pokemonImage}
+							alt={pokemonCard.name}
+							className="z-10 select-none"
+						/>
+						<img
+							src={showShiny ? pokemonShinyImage : pokemonImage}
+							alt={pokemonCard.name}
+							className="absolute top-0 blur-md z-0 select-none"
+						/>
+						{showShinyEffect && <ShinyEffect />}
+					</div>
 				</div>
 				<div className="col-span-3 pt-4">
 					<div className="flex justify-between mb-4 dark:text-gray-100">
@@ -1088,7 +926,21 @@ function CardDetail() {
 							</p>
 							<p className="text-md font-medium dark:text-white">
 								<div className="flex flex-wrap items-start gap-y-2">
-									{PrintWeaknesses(weakTypes)}
+									{weaknesses.map(({ type, multiplier }) => {
+										const formatted = type.charAt(0).toUpperCase() + type.slice(1);
+
+										return (
+											<div
+												key={type}
+												className={`leading-none me-2 text-xs font-medium px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(formatted)}`}
+											>
+												{formatted}
+												{multiplier !== 2 && (
+													<span className="ml-1 font-bold text-[10px] uppercase">x{multiplier}</span>
+												)}
+											</div>
+										);
+									})}
 								</div>
 							</p>
 						</div>

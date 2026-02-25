@@ -1,20 +1,19 @@
 import { Link } from "react-router-dom";
 import { AiFillStar } from "react-icons/ai";
 import { formatPokemonTypes, getTypeStyles } from "../../utils/pokemonUtils";
-import { useRef, useState } from "react";
 import { usePokemon } from "../../hooks/usePokemon";
-import shinySound from "../../assets/sounds/shiny.mp3"
+import { useShiny } from "../../hooks/useShiny";
+import ShinyStarButton from "./ShinyStarButton";
+import ShinyEffect from "./ShinyEffect";
 
 function Card({ pokemonid }) {
 	/* 
 	TODO
 	Tengo que arreglar el skeleton, se ve bien mientras no ha cargado pero una vez que carga da saltos porque no ha terminado de renderizar la imagen
 	 */
-	const { pokemon } = usePokemon(pokemonid)
-
-	const [showShiny, setShowShiny] = useState(false)
-
-	const audioRef = useRef(null)
+	const { pokemon } = usePokemon(pokemonid);
+	const { showShiny, showShinyEffect, handleToggleShiny } =
+		useShiny();
 
 	if (!pokemon) {
 		return (
@@ -45,23 +44,13 @@ function Card({ pokemonid }) {
 		);
 	}
 
-
-	const baseImage = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/"
-
-	const image = showShiny ? `${baseImage}shiny/${pokemon.id}.png` : `${baseImage}${pokemon.id}.png`
+	const baseImage =
+		"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/";
+	const image = showShiny
+		? `${baseImage}shiny/${pokemon.id}.png`
+		: `${baseImage}${pokemon.id}.png`;
 	// If we don't have the data, we show a loading message
-	const { priType, secType } = formatPokemonTypes(pokemon.types)
-	const handleToggleShiny = () => {
-		setShowShiny(!showShiny)
-		if (showShiny !== true) {
-			if (audioRef.current) {
-				audioRef.current.currentTime = 0;
-				audioRef.current.volume = 0.2;
-				audioRef.current.play();
-			}
-		}
-
-	}
+	const { priType, secType } = formatPokemonTypes(pokemon.types);
 
 	// We return the Card of the pokemon with the details
 	return (
@@ -71,25 +60,18 @@ function Card({ pokemonid }) {
 					#{String(pokemon.id).padStart(4, "0")}
 				</span>
 
-				<AiFillStar
-					onClick={handleToggleShiny}
-					className={`w-6 h-6 cursor-pointer transition-all duration-300 ${showShiny
-						? "text-yellow-400 scale-125"
-						: "text-gray-400 hover:text-yellow-400"
-						}`}
-				/>
-				<audio src={shinySound} ref={audioRef} />
+				<ShinyStarButton showShiny={showShiny} onToggle={handleToggleShiny} />
 			</div>
 
-			<Link to={`/pokemon/${pokemon.id}`} className="relative mb-2">
+			<Link to={`/pokemon/${pokemon.id}`}>
 				<div className="relative flex justify-center items-center ">
-
 					<img src={image} alt={pokemon.name} className="z-10 select-none" />
 					<img
 						src={image}
 						alt={pokemon.name}
 						className={"absolute top-0 blur-md z-0 select-none"}
 					/>
+					{showShinyEffect && <ShinyEffect />}
 				</div>
 			</Link>
 
@@ -98,20 +80,26 @@ function Card({ pokemonid }) {
 			</h2>
 
 			<div className="flex justify-center gap-2 mt-2">
-				<span className={`leading-none me-2 text-xs font-medium mr-2 px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(priType)}`}>
+				<span
+					className={`leading-none me-2 text-xs font-medium mr-2 px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(
+						priType
+					)}`}
+				>
 					{priType}
 				</span>
 
 				{secType && (
-					<span className={`leading-none me-2 text-xs font-medium mr-2 px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(secType)}`}>
+					<span
+						className={`leading-none me-2 text-xs font-medium mr-2 px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(
+							secType
+						)}`}
+					>
 						{secType}
 					</span>
 				)}
 			</div>
 		</div>
 	);
-
 }
-
 
 export default Card;
