@@ -38,7 +38,7 @@ const ListCards = () => {
       {/* Pagination */}
       <section className="flex items-center">
         <div className="w-full p-4">
-          <div className="relative overflow-hidden bg-white rounded-xl shadow-md dark:bg-gray-800">
+          <div className="relative overflow-hidden rounded-xl shadow-md dark:bg-gray-800">
             <nav
               className="flex flex-col items-start justify-between p-4 pr-14 space-y-3 md:flex-row md:items-center md:space-y-0"
               aria-label="Table navigation"

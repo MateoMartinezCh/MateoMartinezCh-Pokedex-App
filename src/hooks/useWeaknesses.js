@@ -35,6 +35,7 @@ export const useWeaknesses = (types = []) => {
 				});
 
 				const formatted = Object.entries(damageMap)
+					// eslint-disable-next-line no-unused-vars
 					.filter(([_, multiplier]) => multiplier > 1)
 					.map(([type, multiplier]) => ({ type, multiplier }))
 					.sort((a,b)=>b.multiplier-a.multiplier);

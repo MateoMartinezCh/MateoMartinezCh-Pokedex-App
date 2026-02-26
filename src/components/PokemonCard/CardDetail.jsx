@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FaWeightHanging, FaRulerVertical } from "react-icons/fa";
 import { BiCategory } from "react-icons/bi";
-import { formatPokemonTypes, getTypeStyles } from "../../utils/pokemonUtils";
+import { capitalize, formatPokemonTypes, getTypeStyles } from "../../utils/pokemonUtils";
 import { usePokemon } from "../../hooks/usePokemon";
 import { useShiny } from "../../hooks/useShiny";
 import ShinyStarButton from "./ShinyStarButton";
@@ -13,7 +13,7 @@ import { useWeaknesses } from "../../hooks/useWeaknesses";
 function CardDetail() {
 	// State to store the data and the species of the Pokemon
 	const [pokemonSpecies, setPokemonSpecies] = useState(null);
-	const [evolutionChain, setEvolutionChain] = useState([]);
+	const [evolutionChain, setEvolutionChain] = useState(null);
 
 
 	// States to store the search data by the ID parameter
@@ -145,102 +145,152 @@ function CardDetail() {
 		return <div className="grid grid-cols-6 gap-4">{statElements}</div>;
 	}
 
-	// We get the image of the pokemon depending on its evolution
-	function getEvoImage(imgsource) {
-		// We take the pokemon ID
-		const url = imgsource.species.url;
-		const regex = /(\d+)\/$/;
-		const numberId = url.match(regex)[1];
-		const stringImgPoke = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${numberId}.png`;
+	function extractPokemonId(speciesUrl) {
+		const match = speciesUrl.match(/(\d+)\/$/);
+		return match ? match[1] : null;
+	}
+
+	function getEvoId(node) {
+		return extractPokemonId(node.species.url);
+	}
+	function getEvoImageUrl(node) {
+		const id = extractPokemonId(node.species.url);
+
+		return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${id}.png`;
+	}
+	function formatItemName(name) {
+		return name
+			.split("-")
+			.map(word => capitalize(word))
+			.join(" ");
+	}
+	function getEvoDetails(node) {
+		if (!node.evolution_details?.length) {
+			return null;
+		}
+
+		const detail = node.evolution_details[0]; // normalmente solo hay uno
+
+		if (detail.min_level) {
+			return { text: `Lvl ${detail.min_level}` };
+		}
+
+		if (detail.item) {
+			return {
+				text: formatItemName(detail.item.name),
+				itemImg: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${detail.item.name}.png`
+			};
+		}
+
+		if (detail.held_item) {
+			return {
+				text: formatItemName(detail.held_item.name),
+				itemImg: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${detail.held_item.name}.png`
+			};
+		}
+
+		if (detail.min_happiness) {
+			return { text: `Hpns ${detail.min_happiness}` };
+		}
+
+		if (detail.location) {
+			return { text: detail.location.name };
+		}
+
+		if (detail.known_move) {
+			return { text: detail.known_move.name };
+		}
+
+		if (detail.trigger) {
+			return { text: detail.trigger.name };
+		}
+
+		return { text: "Unknown" };
+	}
+
+	
+	function EvolutionChain({ chain }) {
+		if (!chain) return <p className="text-center text-gray-500">Cargando evoluciones...</p>;
 
 		return (
-			<img
-				src={stringImgPoke}
-				alt="PokemonChainImage"
-				className="p-4 dark:bg-gray-700 rounded-full overflow-visible z-10"
-			/>
+			<div className="w-full overflow-x-auto py-12 px-4">
+				<div className="min-w-max flex justify-center">
+					{/* Iniciamos la recursión con la raíz de la cadena */}
+					<EvolutionBranch node={chain} />
+				</div>
+			</div>
 		);
 	}
-	//Get the Evolutoin details
-	function getEvoDetails(evolution) {
-		let itemEvo = false;
-		let itemImg = "";
-		let itemTrade = false;
-		let itemTradeImg = "";
+	function EvolutionBranch({ node }) {
+		const hasChildren = node.evolves_to && node.evolves_to.length > 0;
 
-		const details = evolution.evolution_details.map((detail) => {
-			if (detail.min_level) {
-				return `Lvl ${detail.min_level}`;
-			} else if (detail.item) {
-				itemEvo = true;
-				itemImg = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${detail.item.name}.png`;
-				const itemName = detail.item.name;
-				const formattedName = itemName
-					.split("-")
-					.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-					.join(" ");
-				return formattedName;
-			} else if (detail.held_item) {
-				itemTrade = true;
-				itemTradeImg = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${detail.held_item.name}.png`;
-				const itemName = detail.held_item.name;
-				const formattedName = itemName
-					.split("-")
-					.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-					.join(" ");
-				return formattedName;
-			} else if (detail.min_happiness) {
-				return `Hpns ${detail.min_happiness}`;
-			} else if (detail.location) {
-				return detail.location.name;
-			} else if (detail.known_move) {
-				return detail.known_move.name;
-			} else if (detail.trigger) {
-				return detail.trigger.name;
-			} else {
-				return "Unknown";
-			}
-		});
+		return (
+			<div className="flex items-center justify-center">
+				{/* Renderizamos el Pokémon actual */}
+				<EvolutionNode node={node} />
 
-		return {
-			details: details,
-			itemEvo: itemEvo,
-			itemImg: itemImg,
-			itemTrade: itemTrade,
-			itemTradeImg: itemTradeImg,
-		};
+				{/* Si tiene evoluciones, las renderizamos a la derecha */}
+				{hasChildren && (
+					<div className="flex flex-col justify-center gap-8 ml-2">
+						{node.evolves_to.map((child, index) => (
+							<div key={index} className="flex items-center">
+								{/* Conector con la info de esta evolución específica */}
+								<EvolutionConnector details={getEvoDetails(child)} />
+
+								{/* Llamada recursiva para el siguiente nivel */}
+								<EvolutionBranch node={child} />
+							</div>
+						))}
+					</div>
+				)}
+			</div>
+		);
 	}
-	//Get the evolution ID
-	function getEvoId(imgsource) {
-		const url = imgsource.species.url;
-		const regex = /(\d+)\/$/;
-		const numberId = url.match(regex)[1];
-		return numberId;
+	function EvolutionNode({ node }) {
+		const id = getEvoId(node);
+		const imageUrl = getEvoImageUrl(node);
+
+		return (
+			<Link
+				to={`/pokemon/${id}`}
+				className="flex flex-col items-center justify-center group min-w-35"
+			>
+				<div className="relative">
+					<div className="absolute inset-0 bg-blue-500/55 rounded-full blur-xl group-hover:bg-blue-500/20 transition-all" />
+					<img
+						src={imageUrl}
+						alt={node.species.name}
+						className="w-40 h-40 lg:w-50 lg:h-50 object-contain relative z-10 transition-transform duration-300 group-hover:scale-110"
+					/>
+				</div>
+				<p className="capitalize font-bold mt-2 text-gray-800 dark:text-gray-100 group-hover:text-blue-500 transition-colors">
+					{node.species.name}
+				</p>
+				<span className="dark:text-gray-400 font-medium">#{id.padStart(3, '0')}</span>
+			</Link>
+		);
 	}
-	// Print the evolution line
-	function PrintEvolutionChain(evolutionChain) {
-		const chain = [];
-		let numFirstEvolutions = 0;
-		let numSecondEvolutions = 0;
-		if (evolutionChain.evolves_to && Array.isArray(evolutionChain.evolves_to)) {
-			numFirstEvolutions = evolutionChain.evolves_to.length;
-			console.log(
-				`El pokemon tiene ${numFirstEvolutions} primeras evoluciones.`
-			);
-			evolutionChain.evolves_to.forEach((evolution) => {
-				if (evolution.evolves_to && Array.isArray(evolution.evolves_to)) {
-					numSecondEvolutions = evolution.evolves_to.length;
-					console.log(
-						`El pokemon tiene ${numSecondEvolutions} segundas evoluciones.`
-					);
-				} else {
-					console.log(`El pokemon no tiene segundas evoluciones.`);
-				}
-			});
-		} else {
-			console.log(`El pokemon no tiene evoluciones.`);
-		}
-		/**
+	function EvolutionConnector({ details }) {
+		if (!details) return null;
+
+		return (
+			<div className="flex flex-col items-center justify-center px-4 min-w-25">
+				<div className="flex flex-col items-center mb-1">
+					{details.itemImg && (
+						<img src={details.itemImg} alt="item" className="w-6 h-6 object-contain" />
+					)}
+					<span className="text-[10px] max-w-8 font-bold text-blue-600 dark:text-blue-400 uppercase text-center leading-tight">
+						{details.text}
+					</span>
+				</div>
+				{/* Línea con flecha */}
+				<div className="relative w-full h-px bg-gray-300 dark:bg-gray-600 flex items-center justify-center">
+					<div className="absolute right-0 w-2 h-2 border-t-2 border-r-2 border-gray-300 dark:border-gray-600 rotate-45" />
+				</div>
+			</div>
+		);
+	}
+	/**
 		 ** TIPOS DE EVOLUCION
 		 *? 0 -> Sin Evoluciones Palkia
 		 *? 1 -> Evolución corta, una primera y cero segundas Snover
@@ -252,517 +302,6 @@ function CardDetail() {
 		 *
 		 * TODO HACER UN SWITCH PARA SEGÚN EL TIPO DE LÍNEA PINTAR UNA COSA U OTRA
 		 */
-		let evolutionChainType = -1;
-		if (numFirstEvolutions === 0) {
-			evolutionChainType = 0;
-		} else if (numFirstEvolutions === 1 && numSecondEvolutions === 0) {
-			evolutionChainType = 1;
-		} else if (numFirstEvolutions === 1 && numSecondEvolutions === 1) {
-			evolutionChainType = 2;
-		} else if (numFirstEvolutions === 1 && numSecondEvolutions === 2) {
-			evolutionChainType = 3;
-		} else if (
-			(numFirstEvolutions === 2 || numFirstEvolutions === 3) &&
-			numSecondEvolutions === 0
-		) {
-			evolutionChainType = 4;
-		} else if (
-			numFirstEvolutions === 2 &&
-			(numSecondEvolutions === 2 || numSecondEvolutions === 1)
-		) {
-			evolutionChainType = 5;
-		} else if (numFirstEvolutions === 8) {
-			evolutionChainType = 6;
-		}
-		console.log("Tipo de evolución: ", evolutionChainType);
-		if (evolutionChain.species) {
-			chain.push(
-				<Link
-					to={`/pokemon/${getEvoId(evolutionChain)}`}
-					className="col-span-2 flex flex-col items-center justify-center"
-				>
-					<div>
-						{getEvoImage(evolutionChain)}
-						<p className="dark:text-gray-200 capitalize font-semibold mt-4 text-center">
-							{evolutionChain.species.name}&nbsp;
-							<span className="dark:text-gray-400 font-medium">
-								#
-								{getEvoId(evolutionChain) < 10
-									? "00" + getEvoId(evolutionChain)
-									: getEvoId(evolutionChain) < 100
-										? "0" + getEvoId(evolutionChain)
-										: getEvoId(evolutionChain)}
-							</span>
-						</p>
-					</div>
-				</Link>
-			);
-		}
-		switch (evolutionChainType) {
-			case 0:
-				return <>{chain}</>;
-			case 1:
-				if (evolutionChain.evolves_to) {
-					evolutionChain.evolves_to.map((evolution) => {
-						const { details, itemEvo, itemImg, itemTrade, itemTradeImg } =
-							getEvoDetails(evolution);
-
-						chain.push(
-							<>
-								<div className="relative flex flex-col col-span-4 items-center justify-center">
-									<p className="absolute dark:text-gray-400 font-medium text-sm top-1/4">
-										{details}
-									</p>
-									<div className="w-full mb-8 border-dashed border-2 border-gray-50"></div>
-								</div>
-								<Link
-									to={`/pokemon/${getEvoId(evolution)}`}
-									className="col-span-2 flex flex-col items-center justify-center"
-								>
-									<div key={evolution.species.name}>
-										{itemEvo ? <img src={itemImg} alt="Item" /> : ""}
-										{itemTrade ? <img src={itemTradeImg} alt="Item" /> : ""}
-										{getEvoImage(evolution)}
-										<p className="dark:text-gray-200 capitalize font-semibold mt-4 text-center">
-											{evolution.species.name}&nbsp;
-											<span className="dark:text-gray-400 font-medium">
-												#
-												{getEvoId(evolution) < 10
-													? "00" + getEvoId(evolution)
-													: getEvoId(evolution) < 100
-														? "0" + getEvoId(evolution)
-														: getEvoId(evolution)}
-											</span>
-										</p>
-									</div>
-								</Link>
-							</>
-						);
-					});
-				}
-				return <>{chain}</>;
-			case 2:
-				//First Evolution
-				if (evolutionChain.evolves_to) {
-					evolutionChain.evolves_to.map((evolution) => {
-						const { details, itemEvo, itemImg, itemTrade, itemTradeImg } =
-							getEvoDetails(evolution);
-
-						chain.push(
-							<>
-								<div className="relative flex flex-col items-center justify-center">
-									<p className="absolute dark:text-gray-400 font-medium text-sm top-1/4">
-										{details}
-									</p>
-									<div className="w-full mb-8 border-dashed border-2 border-gray-50"></div>
-								</div>
-								<Link
-									to={`/pokemon/${getEvoId(evolution)}`}
-									className="col-span-2 flex flex-col items-center justify-center"
-								>
-									<div key={evolution.species.name}>
-										{itemEvo ? <img src={itemImg} alt="Item" /> : ""}
-										{itemTrade ? <img src={itemTradeImg} alt="Item" /> : ""}
-										{getEvoImage(evolution)}
-										<p className="dark:text-gray-200 capitalize font-semibold mt-4 text-center">
-											{evolution.species.name}&nbsp;
-											<span className="dark:text-gray-400 font-medium">
-												#
-												{getEvoId(evolution) < 10
-													? "00" + getEvoId(evolution)
-													: getEvoId(evolution) < 100
-														? "0" + getEvoId(evolution)
-														: getEvoId(evolution)}
-											</span>
-										</p>
-									</div>
-								</Link>
-							</>
-						);
-						//Second Evolution
-						if (evolution.evolves_to) {
-							evolution.evolves_to.map((evolution) => {
-								const { details, itemEvo, itemImg, itemTrade, itemTradeImg } =
-									getEvoDetails(evolution);
-								chain.push(
-									<>
-										<div className="relative flex flex-col items-center justify-center">
-											<p className="absolute dark:text-gray-400 font-medium text-sm top-1/4">
-												{details}
-											</p>
-											<div className="w-full mb-8 border-dashed border-2 border-gray-50"></div>
-										</div>
-										<Link
-											to={`/pokemon/${getEvoId(evolution)}`}
-											className="col-span-2 flex flex-col items-center justify-center"
-										>
-											<div key={evolution.species.name}>
-												{itemEvo ? <img src={itemImg} alt="Item" /> : ""}
-												{itemTrade ? <img src={itemTradeImg} alt="Item" /> : ""}
-												{getEvoImage(evolution)}
-												<p className="dark:text-gray-200 capitalize font-semibold mt-4 text-center">
-													{evolution.species.name}&nbsp;
-													<span className="dark:text-gray-400 font-medium">
-														#
-														{getEvoId(evolution) < 10
-															? "00" + getEvoId(evolution)
-															: getEvoId(evolution) < 100
-																? "0" + getEvoId(evolution)
-																: getEvoId(evolution)}
-													</span>
-												</p>
-											</div>
-										</Link>
-									</>
-								);
-							});
-						}
-					});
-				}
-				return <>{chain}</>;
-			case 3:
-				//First Evolution
-				if (evolutionChain.evolves_to) {
-					evolutionChain.evolves_to.forEach((evolution) => {
-						const { details, itemEvo, itemImg, itemTrade, itemTradeImg } =
-							getEvoDetails(evolution);
-
-						chain.push(
-							<>
-								<div className="relative flex flex-col items-center justify-center">
-									<p className="absolute dark:text-gray-400 font-medium text-sm top-1/4 text-center">
-										{details}
-									</p>
-									<div className="w-full mb-8 border-dashed border-2 border-gray-50"></div>
-								</div>
-								<Link
-									to={`/pokemon/${getEvoId(evolution)}`}
-									className="col-span-2 flex flex-col items-center justify-center z-10"
-								>
-									<div key={evolution.species.name}>
-										{itemEvo ? <img src={itemImg} alt="Item" /> : ""}
-										{itemTrade ? <img src={itemTradeImg} alt="Item" /> : ""}
-										{getEvoImage(evolution)}
-										<p className="dark:text-gray-200 capitalize font-semibold mt-4 text-center">
-											{evolution.species.name}&nbsp;
-											<span className="dark:text-gray-400 font-medium">
-												#
-												{getEvoId(evolution) < 10
-													? "00" + getEvoId(evolution)
-													: getEvoId(evolution) < 100
-														? "0" + getEvoId(evolution)
-														: getEvoId(evolution)}
-											</span>
-										</p>
-									</div>
-								</Link>
-							</>
-						);
-						//Second Evolution
-						if (evolution.evolves_to) {
-							const evolutionContent = evolution.evolves_to.map((evolution) => {
-								const { details, itemEvo, itemImg, itemTrade, itemTradeImg } =
-									getEvoDetails(evolution);
-								return (
-									<>
-										<div className="relative flex flex-col items-center justify-center">
-											<p className="absolute dark:text-gray-400 font-medium text-sm -left-20 top-28 text-center w-10">
-												{details}
-											</p>
-										</div>
-										<Link
-											to={`/pokemon/${getEvoId(evolution)}`}
-											className="relative col-span-2 flex flex-col items-center justify-center z-40 mb-10"
-										>
-											<div key={evolution.species.name}>
-												<p className="absolute -left-20 top-20">
-													{itemEvo ? <img src={itemImg} alt="Item" /> : ""}
-												</p>
-												<p className="absolute -left-20 top-20">
-													{itemTrade ? (
-														<img src={itemTradeImg} alt="Item" />
-													) : (
-														""
-													)}
-												</p>
-												{getEvoImage(evolution)}
-												<p className="dark:text-gray-200 capitalize font-semibold mt-4 text-center">
-													{evolution.species.name}&nbsp;
-													<span className="dark:text-gray-400 font-medium">
-														#
-														{getEvoId(evolution) < 10
-															? "00" + getEvoId(evolution)
-															: getEvoId(evolution) < 100
-																? "0" + getEvoId(evolution)
-																: getEvoId(evolution)}
-													</span>
-												</p>
-											</div>
-										</Link>
-									</>
-								);
-							});
-							chain.push(
-								<>
-									<div className="flex flex-col items-center justify-center mb-14">
-										<div className="w-40 border-dashed border-2 border-gray-50 h-1 -rotate-45 mb-20 z-0"></div>
-										<div className="w-40 border-dashed border-2 border-gray-50 h-1 rotate-45 mt-10 z-0"></div>
-									</div>
-									<div className="col-span-2 z-40">{evolutionContent}</div>
-								</>
-							);
-						}
-					});
-				}
-				return <>{chain}</>;
-			case 4:
-				//First Evolution
-				if (evolutionChain.evolves_to) {
-					const evolutionContent = evolutionChain.evolves_to.map(
-						(evolution) => {
-							const { details, itemEvo, itemImg, itemTrade, itemTradeImg } =
-								getEvoDetails(evolution);
-							return (
-								<>
-									<div className="grid-cols-1">
-										{details}
-										<div className="w-full h-2 dark:bg-gray-50"></div>
-									</div>
-									<Link
-										to={`/pokemon/${getEvoId(evolution)}`}
-										className="grid-cols-2"
-									>
-										<div key={evolution.species.name}>
-											{itemEvo ? <img src={itemImg} alt="Item" /> : ""}
-											{itemTrade ? <img src={itemTradeImg} alt="Item" /> : ""}
-											{getEvoImage(evolution)}
-											<p className="dark:text-gray-200 capitalize font-semibold mt-4 text-center">
-												{evolution.species.name}&nbsp;
-												<span className="dark:text-gray-400 font-medium">
-													#
-													{getEvoId(evolution) < 10
-														? "00" + getEvoId(evolution)
-														: getEvoId(evolution) < 100
-															? "0" + getEvoId(evolution)
-															: getEvoId(evolution)}
-												</span>
-											</p>
-										</div>
-									</Link>
-								</>
-							);
-						}
-					);
-					chain.push(<div className="divs_juntos">{evolutionContent}</div>);
-				}
-				return <>{chain}</>;
-			case 5:
-				if (evolutionChain.evolves_to) {
-					const evolutionContent = evolutionChain.evolves_to.map(
-						(evolution) => {
-							const { details, itemEvo, itemImg, itemTrade, itemTradeImg } =
-								getEvoDetails(evolution);
-							return (
-								<>
-									<div className="grid-cols-1">
-										{details}
-										<div className="w-full h-2 dark:bg-gray-50"></div>
-									</div>
-									<Link
-										to={`/pokemon/${getEvoId(evolution)}`}
-										className="grid-cols-2"
-									>
-										<div key={evolution.species.name}>
-											{itemEvo ? <img src={itemImg} alt="Item" /> : ""}
-											{itemTrade ? <img src={itemTradeImg} alt="Item" /> : ""}
-											{getEvoImage(evolution)}
-											<p className="dark:text-gray-200 capitalize font-semibold mt-4text-center">
-												{evolution.species.name}&nbsp;
-												<span className="dark:text-gray-400 font-medium">
-													#
-													{getEvoId(evolution) < 10
-														? "00" + getEvoId(evolution)
-														: getEvoId(evolution) < 100
-															? "0" + getEvoId(evolution)
-															: getEvoId(evolution)}
-												</span>
-											</p>
-										</div>
-									</Link>
-								</>
-							);
-						}
-					);
-					chain.push(<div className="divs_juntos">{evolutionContent}</div>);
-					//Second Evolution
-					if (evolutionChain.evolves_to) {
-						const evolutionContent = evolutionChain.evolves_to.map(
-							(evolution) => {
-								return evolution.evolves_to.map((evolution) => {
-									const { details, itemEvo, itemImg, itemTrade, itemTradeImg } =
-										getEvoDetails(evolution);
-									return (
-										<>
-											<div className="grid-cols-1">
-												{details}
-												<div className="w-full h-2 dark:bg-gray-50"></div>
-											</div>
-											<Link
-												to={`/pokemon/${getEvoId(evolution)}`}
-												className="grid-cols-2"
-											>
-												<div key={evolution.species.name}>
-													{itemEvo ? <img src={itemImg} alt="Item" /> : ""}
-													{itemTrade ? (
-														<img src={itemTradeImg} alt="Item" />
-													) : (
-														""
-													)}
-													{getEvoImage(evolution)}
-													<p className="dark:text-gray-200 capitalize font-semibold mt-4 text-center">
-														{evolution.species.name}&nbsp;
-														<span className="dark:text-gray-400 font-medium">
-															#
-															{getEvoId(evolution) < 10
-																? "00" + getEvoId(evolution)
-																: getEvoId(evolution) < 100
-																	? "0" + getEvoId(evolution)
-																	: getEvoId(evolution)}
-														</span>
-													</p>
-												</div>
-											</Link>
-										</>
-									);
-								});
-							}
-						);
-						chain.push(<div className="divs_juntos">{evolutionContent}</div>);
-					}
-				}
-				return <>{chain}</>;
-			case 6:
-				//First Evolution
-				if (evolutionChain.evolves_to) {
-					const evolutionContent = evolutionChain.evolves_to.map(
-						(evolution) => {
-							const { details, itemEvo, itemImg, itemTrade, itemTradeImg } =
-								getEvoDetails(evolution);
-							return (
-								<>
-									<div className="grid-cols-1">
-										{details}
-										<div className="w-full h-2 dark:bg-gray-50"></div>
-									</div>
-									<Link
-										to={`/pokemon/${getEvoId(evolution)}`}
-										className="grid-cols-2"
-									>
-										<div key={evolution.species.name}>
-											{itemEvo ? <img src={itemImg} alt="Item" /> : ""}
-											{itemTrade ? <img src={itemTradeImg} alt="Item" /> : ""}
-											{getEvoImage(evolution)}
-											<p className="dark:text-gray-200 capitalize font-semibold mt-4 text-center">
-												{evolution.species.name}&nbsp;
-												<span className="dark:text-gray-400 font-medium">
-													#
-													{getEvoId(evolution) < 10
-														? "00" + getEvoId(evolution)
-														: getEvoId(evolution) < 100
-															? "0" + getEvoId(evolution)
-															: getEvoId(evolution)}
-												</span>
-											</p>
-										</div>
-									</Link>
-								</>
-							);
-						}
-					);
-					chain.push(<div className="divs_juntos">{evolutionContent}</div>);
-				}
-				return <>{chain}</>;
-			default:
-				//First Evolution
-				if (evolutionChain.evolves_to) {
-					evolutionChain.evolves_to.forEach((evolution) => {
-						const { details, itemEvo, itemImg, itemTrade, itemTradeImg } =
-							getEvoDetails(evolution);
-
-						chain.push(
-							<>
-								<div className="relative flex flex-col items-center justify-center">
-									<p className="absolute dark:text-gray-400 font-medium text-sm top-1/4">
-										{details}
-									</p>
-									<div className="w-full mb-8 border-dashed border-2 border-gray-50"></div>
-								</div>
-								<Link
-									to={`/pokemon/${getEvoId(evolution)}`}
-									className="col-span-2 flex flex-col items-center justify-center"
-								>
-									<div key={evolution.species.name}>
-										{itemEvo ? <img src={itemImg} alt="Item" /> : ""}
-										{itemTrade ? <img src={itemTradeImg} alt="Item" /> : ""}
-										{getEvoImage(evolution)}
-										<p className="dark:text-gray-200 capitalize font-semibold mt-4 text-center">
-											{evolution.species.name}&nbsp;
-											<span className="dark:text-gray-400 font-medium">
-												#
-												{getEvoId(evolution) < 10
-													? "00" + getEvoId(evolution)
-													: getEvoId(evolution) < 100
-														? "0" + getEvoId(evolution)
-														: getEvoId(evolution)}
-											</span>
-										</p>
-									</div>
-								</Link>
-							</>
-						);
-						//Second Evolution
-						if (evolution.evolves_to) {
-							evolution.evolves_to.forEach((evolution) => {
-								const { details, itemEvo, itemImg, itemTrade, itemTradeImg } =
-									getEvoDetails(evolution);
-
-								chain.push(
-									<>
-										<div className="grid-cols-1">
-											{details}
-											<div className="w-full h-2 dark:bg-gray-50"></div>
-										</div>
-										<Link
-											to={`/pokemon/${getEvoId(evolution)}`}
-											className="grid-cols-2"
-										>
-											<div key={evolution.species.name}>
-												{itemEvo ? <img src={itemImg} alt="Item" /> : ""}
-												{itemTrade ? <img src={itemTradeImg} alt="Item" /> : ""}
-												{getEvoImage(evolution)}
-												<p className="dark:text-gray-200 capitalize font-semibold mt-4 text-center">
-													{evolution.species.name}&nbsp;
-													<span className="dark:text-gray-400 font-medium">
-														#
-														{getEvoId(evolution) < 10
-															? "00" + getEvoId(evolution)
-															: getEvoId(evolution) < 100
-																? "0" + getEvoId(evolution)
-																: getEvoId(evolution)}
-													</span>
-												</p>
-											</div>
-										</Link>
-									</>
-								);
-							});
-						}
-					});
-				}
-
-				return <>{chain}</>;
-		}
-	}
 
 	return (
 		<>
@@ -948,9 +487,9 @@ function CardDetail() {
 				</div>
 			</div>
 			<div className="w-full h-full mx-auto lg:grid lg:grid-cols-5 p-4 gap-4 mb-14">
-				<div className="relative col-span-2">
+				<div className="relative col-span-2 ">
 					<h2 className="text-2xl font-semibold dark:text-white mb-4">Stats</h2>
-					<div className="h-full flex items-center justify-center shadow-lg shadow-gray-300 dark:shadow-xl dark:shadow-gray-900 bg-gray-50 dark:bg-gray-800 rounded-xl py-6 px-4">
+					<div className="flex items-center justify-center shadow-lg shadow-gray-300 dark:shadow-xl dark:shadow-gray-900 bg-gray-50 dark:bg-gray-800 rounded-xl py-6 px-4">
 						{EntireStat(pokemonCard)}
 					</div>
 				</div>
@@ -958,13 +497,15 @@ function CardDetail() {
 					<h2 className="text-2xl font-semibold dark:text-white mb-4">
 						Evolution Line
 					</h2>
-					<div className="h-full px-4 pt-4 shadow-lg shadow-gray-300 dark:shadow-xl dark:shadow-gray-900 bg-gray-50 dark:bg-gray-800 rounded-xl grid grid-cols-8">
-						{PrintEvolutionChain(evolutionChain)}
+					<div className="min-h-3/4 px-4 pt-4 shadow-lg shadow-gray-300 dark:shadow-xl dark:shadow-gray-900 bg-gray-50 dark:bg-gray-800 rounded-xl ">
+						<EvolutionChain chain={evolutionChain} />
 					</div>
 				</div>
 			</div>
 		</>
 	);
+	
+
 }
 
 export default CardDetail;

@@ -13,7 +13,7 @@ function App() {
   return (
 
     <Router>
-      <main className="min-h-screen w-full dark:bg-slate-900 bg-gray-100">
+      <main>
         <header>
           {/* Menus probablemente contiene tu Navbar lateral o superior */}
           <Sidebar />
