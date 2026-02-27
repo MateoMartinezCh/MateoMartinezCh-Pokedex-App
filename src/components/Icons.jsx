@@ -43,47 +43,71 @@ export function PokeballIconFilled() {
         </svg>
     )
 }
-export function PikachuIcon() {
+export function PokedexIcon() {
     return (
-        <svg
-            data-name="Pokedex Inactive"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 480 436.33"
-            className="w-8 mb-2 opacity-40 invert dark:invert-0"
-        >
-            <g id="Pokedex">
-                <path
-                    id="White"
-                    d="M392.18,229a395.31,395.31,0,0,0,39-44.47c48.3-63.73,71.47-130,51.75-148.12s-74.86,18.93-123.16,82.65a416.74,416.74,0,0,0-30.05,45.42c-29-24.18-56.63-39.42-77.79-42-20.61-4.34-51.73,9.62-85.17,36.1a422.4,422.4,0,0,0-26.61-39.49C91.89,55.35,36.75,18.34,17,36.42s3.45,84.39,51.75,148.12A405.52,405.52,0,0,0,102,223.19q-9.66,11.73-18.92,24.43C21.7,331.82.68,413.22,36.1,429.42c.32.15.64.27,1,.41,31.33,22.38,112.83,38.33,208.44,38.33,96.37,0,178.4-16.21,209.17-38.87,34-17.32,12.76-97.93-48-181.3Q399.58,238.22,392.18,229Z"
-                    transform="translate(-10 -31.84)"
-                    fill="#fff"
-                />
-            </g>
+        <>
+            <svg className="w-8 shadow-md opacity-40 invert dark:invert-0" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg" >
+                <rect x="20" y="40" width="160" height="200" rx="10" fill="#fff" />
+
+                <path d="M20 70 L100 70 L120 40 L20 40 Z" fill="#ffe" />
+
+                <circle cx="55" cy="75" r="25" fill="fff" />
+                <circle cx="55" cy="75" r="20" fill="#fff" stroke="white" stroke-width="3" />
+
+                <circle cx="100" cy="55" r="7" fill="#fff" stroke="black" stroke-width="1" />
+                <circle cx="120" cy="55" r="7" fill="#fff" stroke="black" stroke-width="1" />
+                <circle cx="140" cy="55" r="7" fill="#fff" stroke="black" stroke-width="1" />
+
+                <rect x="40" y="110" width="120" height="80" rx="5" fill="#DEDEDE" stroke="black" stroke-width="2" />
+                <rect x="50" y="120" width="100" height="60" rx="2" fill="#313131" />
+
+                <circle cx="50" cy="215" r="10" fill="#282828" />
+                <rect x="80" y="210" width="30" height="10" rx="5" fill="#007F15" />
+                <rect x="120" y="210" width="30" height="10" rx="5" fill="#C00E0E" />
+            </svg>
+        </>
+    )
+}
+export function PokedexIconFilled() {
+    return (
+        <svg className="w-8 shadow-md" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="40" width="160" height="200" rx="10" fill="#DC0A2D" />
+
+            <path d="M20 70 L100 70 L120 40 L20 40 Z" fill="#B00824" />
+
+            <circle cx="55" cy="75" r="25" fill="white" />
+            <circle cx="55" cy="75" r="20" fill="#28AAFD" stroke="white" stroke-width="3" />
+
+            <circle cx="100" cy="55" r="7" fill="#FE0000" stroke="black" stroke-width="1" />
+            <circle cx="120" cy="55" r="7" fill="#F2FB02" stroke="black" stroke-width="1" />
+            <circle cx="140" cy="55" r="7" fill="#51AD60" stroke="black" stroke-width="1" />
+
+            <rect x="40" y="110" width="120" height="80" rx="5" fill="#DEDEDE" stroke="black" stroke-width="2" />
+            <rect x="50" y="120" width="100" height="60" rx="2" fill="#313131" />
+
+            <circle cx="50" cy="215" r="10" fill="#282828" />
+            <rect x="80" y="210" width="30" height="10" rx="5" fill="#007F15" />
+            <rect x="120" y="210" width="30" height="10" rx="5" fill="#C00E0E" />
         </svg>
     )
 }
-export function PikachuIconFilled() {
+export function BackButton() {
     return (
-        <svg
-            data-name="Pokedex"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 480 436.33"
-            className="w-8 mb-2"
-        >
-            <g id="Pokedex">
-                <g id="Color">
-                    <path
-                        d="M392.18,229a395.31,395.31,0,0,0,39-44.47c48.3-63.73,71.47-130,51.75-148.12s-74.86,18.93-123.16,82.65a416.74,416.74,0,0,0-30.05,45.42c-29-24.18-56.63-39.42-77.79-42-20.61-4.34-51.73,9.62-85.17,36.1a422.4,422.4,0,0,0-26.61-39.49C91.89,55.35,36.75,18.34,17,36.42s3.45,84.39,51.75,148.12A405.52,405.52,0,0,0,102,223.19q-9.66,11.73-18.92,24.43C21.7,331.82.68,413.22,36.1,429.42c.32.15.64.27,1,.41,31.33,22.38,112.83,38.33,208.44,38.33,96.37,0,178.4-16.21,209.17-38.87,34-17.32,12.76-97.93-48-181.3Q399.58,238.22,392.18,229Z"
-                        transform="translate(-10 -31.84)"
-                        fill="#fff"
-                    />
-                    <path
-                        d="M16.86,36.3c-19.23,17.63,3.36,82.28,50.45,144.41,7.09,9.36,14.33,18.11,21.58,26.19l76.36,22.49q-4.56-42.48-9.13-85c-5.83-9.13-12.24-18.36-19.19-27.54C89.84,54.76,36.08,18.68,16.86,36.3Z"
-                        transform="translate(-10 -31.84)"
-                        fill="#e30613"
-                    />
-                </g>
-            </g>
-        </svg>
+        <>
+            <svg
+                aria-hidden="true"
+                className="w-4 h-4 rotate-180"
+                fillRule="currentColor"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <path
+                    fillRule="evenodd"
+                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                    clipRule="evenodd"
+                ></path>
+            </svg>
+            <span className="sr-only">Back</span>
+        </>
     )
 }

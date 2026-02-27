@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import LogoPM from "../../assets/logotype.png";
-import { PikachuIconFilled, PikachuIcon, PokeballIcon, PokeballIconFilled } from "../Icons";
+import { PokedexIconFilled, PokedexIcon, PokeballIcon, PokeballIconFilled } from "../Icons";
 import { HiMoon, HiSun } from "react-icons/hi";
 import { DarkThemeToggle } from "flowbite-react";
 
@@ -9,7 +9,7 @@ export default function Navbar() {
 
 	// Estilo para los enlaces activos
 	const linkStyle = (path) =>
-		`text-sm uppercase tracking-widest transition-colors ${location.pathname === path
+		`text-sm uppercase tracking-widest transition-colors ${location.pathname === path 
 			? "flex flex-col items-center p-3 rounded-lg bg-gray-200 dark:bg-gray-700 text-black dark:text-white"
 			: "flex flex-col items-center p-3 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 hover:text-black dark:hover:text-white"
 		}`;
@@ -46,18 +46,20 @@ export default function Navbar() {
 					</div>
 
 					{/* 3. Derecha: Enlace Pokedex */}
-					<div className="flex items-center justify-between pl-8">
+					<div className="flex items-center justify-between">
 						{/* Pokedex */}
 						<Link to="/pokedex" className={linkStyle("/pokedex")}>
-							{location.pathname === "/pokedex" || location.pathname.startsWith('/pokemon') ? (
-								<PikachuIconFilled />
+							{location.pathname === "/pokedex" ? (
+								<PokedexIconFilled />
 							) : (
-								<PikachuIcon />
+								<PokedexIcon />
 							)}
+							
+							
 							<span className="text-md">Pokedex</span>
 						</Link>
 						{/* Dark Mode Toggler */}
-						<DarkThemeToggle className="mr-8 dark:text-amber-500 text-amber-200 scale-[1.8]"  />
+						<DarkThemeToggle className="mr-8 dark:text-amber-500 text-amber-200 scale-[1.7]"  />
 					</div>
 				</div>
 			</div>
