@@ -60,7 +60,7 @@ function Card({ pokemonid }) {
 					#{String(pokemon.id).padStart(4, "0")}
 				</span>
 
-				<ShinyStarButton showShiny={showShiny} onToggle={handleToggleShiny} />
+				<ShinyStarButton showShiny={showShiny} onToggle={handleToggleShiny} width="10" height="10" />
 			</div>
 
 			<Link to={`/pokemon/${pokemon.id}`}>
