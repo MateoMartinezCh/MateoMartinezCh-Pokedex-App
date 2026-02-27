@@ -52,13 +52,13 @@ export function PokedexIcon() {
                 <path d="M20 70 L100 70 L120 40 L20 40 Z" fill="#ffe" />
 
                 <circle cx="55" cy="75" r="25" fill="fff" />
-                <circle cx="55" cy="75" r="20" fill="#fff" stroke="white" stroke-width="3" />
+                <circle cx="55" cy="75" r="20" fill="#fff" stroke="white" strokeWidth="3" />
 
-                <circle cx="100" cy="55" r="7" fill="#fff" stroke="black" stroke-width="1" />
-                <circle cx="120" cy="55" r="7" fill="#fff" stroke="black" stroke-width="1" />
-                <circle cx="140" cy="55" r="7" fill="#fff" stroke="black" stroke-width="1" />
+                <circle cx="100" cy="55" r="7" fill="#fff" stroke="black" strokeWidth="1" />
+                <circle cx="120" cy="55" r="7" fill="#fff" stroke="black" strokeWidth="1" />
+                <circle cx="140" cy="55" r="7" fill="#fff" stroke="black" strokeWidth="1" />
 
-                <rect x="40" y="110" width="120" height="80" rx="5" fill="#DEDEDE" stroke="black" stroke-width="2" />
+                <rect x="40" y="110" width="120" height="80" rx="5" fill="#DEDEDE" stroke="black" strokeWidth="2" />
                 <rect x="50" y="120" width="100" height="60" rx="2" fill="#313131" />
 
                 <circle cx="50" cy="215" r="10" fill="#282828" />
@@ -76,13 +76,13 @@ export function PokedexIconFilled() {
             <path d="M20 70 L100 70 L120 40 L20 40 Z" fill="#B00824" />
 
             <circle cx="55" cy="75" r="25" fill="white" />
-            <circle cx="55" cy="75" r="20" fill="#28AAFD" stroke="white" stroke-width="3" />
+            <circle cx="55" cy="75" r="20" fill="#28AAFD" stroke="white" strokeWidth="3" />
 
-            <circle cx="100" cy="55" r="7" fill="#FE0000" stroke="black" stroke-width="1" />
-            <circle cx="120" cy="55" r="7" fill="#F2FB02" stroke="black" stroke-width="1" />
-            <circle cx="140" cy="55" r="7" fill="#51AD60" stroke="black" stroke-width="1" />
+            <circle cx="100" cy="55" r="7" fill="#FE0000" stroke="black" strokeWidth="1" />
+            <circle cx="120" cy="55" r="7" fill="#F2FB02" stroke="black" strokeWidth="1" />
+            <circle cx="140" cy="55" r="7" fill="#51AD60" stroke="black" strokeWidth="1" />
 
-            <rect x="40" y="110" width="120" height="80" rx="5" fill="#DEDEDE" stroke="black" stroke-width="2" />
+            <rect x="40" y="110" width="120" height="80" rx="5" fill="#DEDEDE" stroke="black" strokeWidth="2" />
             <rect x="50" y="120" width="100" height="60" rx="2" fill="#313131" />
 
             <circle cx="50" cy="215" r="10" fill="#282828" />

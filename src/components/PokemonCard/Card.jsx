@@ -3,8 +3,8 @@ import { AiFillStar } from "react-icons/ai";
 import { formatPokemonTypes, getTypeStyles } from "../../utils/pokemonUtils";
 import { usePokemon } from "../../hooks/usePokemon";
 import { useShiny } from "../../hooks/useShiny";
-import ShinyStarButton from "./ShinyStarButton";
-import ShinyEffect from "./ShinyEffect";
+import ShinyStarButton from "../Functions/ShinyStarButton";
+import ShinyEffect from "../Functions/ShinyEffect";
 
 function Card({ pokemonid }) {
 	/* 

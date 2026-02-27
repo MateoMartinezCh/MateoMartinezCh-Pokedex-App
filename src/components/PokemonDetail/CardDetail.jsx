@@ -1,0 +1,95 @@
+import { Link, useParams } from "react-router-dom";
+import { usePokemon } from "../../hooks/usePokemon";
+import { useShiny } from "../../hooks/useShiny";
+import ShinyStarButton from "../Functions/ShinyStarButton";
+import ShinyEffect from "../Functions/ShinyEffect";
+import { usePokemonDetail } from "../../hooks/usePokemonDetail";
+import { BackButton } from "../Icons";
+import { EntireStat } from "./PokemonStats";
+import { EvolutionChain } from "./EvolutionSection";
+import { InfoGrid } from "./InfoGrid";
+
+function CardDetail() {
+
+	// States to store the search data by the ID parameter
+	let params = useParams();
+	const pokemonID = params.id;
+
+	// We connect to the api to collect the data in JSON
+	const { pokemon: pokemonCard } = usePokemon(pokemonID)
+
+	const { showShiny, showShinyEffect, handleToggleShiny } = useShiny()
+
+	const { pokemonSpecies, evolutionChain, description, category } = usePokemonDetail(pokemonCard)
+
+	if (!pokemonCard) {
+		return (
+			<div className="w-full mx-auto h-full p-4 gap-4 mb-4 pt-24 dark:text-white">
+				<p>We could not manage to find that pokemon detail</p>
+			</div>)
+	}
+
+	const baseImage = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/";
+	const pokemonImage = baseImage + pokemonCard.id + ".png";
+	const pokemonShinyImage = baseImage + "shiny/" + pokemonCard.id + ".png";
+
+	return (
+		<>
+			<div className="w-full mx-auto lg:grid lg:grid-cols-5 p-4 gap-4 mb-4 pt-24">
+				<div className="shadow-xl overflow-hidden relative col-span-2 bg-white dark:bg-gray-800 rounded-xl pb-4 flex justify-center items-center">
+					<div className="absolute top-4 right-4 left-4 z-20 flex justify-between items-center">
+						<Link
+							to="/pokedex"
+							type="button"
+							className="cursor-pointer shadow-xl text-white dark:text-black bg-gray-700 dark:bg-white hover:bg-gray-500 dark:hover:bg-gray-300 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-full text-sm p-2.5 text-center inline-flex items-center"
+						>
+							<BackButton />
+						</Link>
+						<ShinyStarButton
+							showShiny={showShiny}
+							onToggle={handleToggleShiny}
+							width="10"
+							height="10"
+						/>
+					</div>
+					<div className="relative flex justify-center items-center">
+						<img
+							src={showShiny ? pokemonShinyImage : pokemonImage}
+							alt={pokemonCard.name}
+							className="z-10 select-none"
+						/>
+						<img
+							src={showShiny ? pokemonShinyImage : pokemonImage}
+							alt={pokemonCard.name}
+							className="absolute top-0 blur-md z-0 select-none"
+						/>
+						{showShinyEffect && <ShinyEffect />}
+					</div>
+				</div>
+				<div className="col-span-3 pt-4">
+					<InfoGrid pokemonCard={pokemonCard} description={description} category={category} pokemonSpecies={pokemonSpecies} />
+				</div>
+			</div>
+			<div className="w-full h-full mx-auto lg:grid lg:grid-cols-5 p-4 gap-4 mb-14">
+				<div className="relative col-span-2 ">
+					<h2 className="text-2xl font-semibold dark:text-white mb-4">Stats</h2>
+					<div className="flex items-center justify-center shadow-lg shadow-gray-300 dark:shadow-xl dark:shadow-gray-900 bg-gray-50 dark:bg-gray-800 rounded-xl py-6 px-4">
+						{EntireStat(pokemonCard)}
+					</div>
+				</div>
+				<div className="relative col-span-3 rounded-xl">
+					<h2 className="text-2xl font-semibold dark:text-white mb-4">
+						Evolution Line
+					</h2>
+					<div className="min-h-3/4 px-4 pt-4 shadow-lg shadow-gray-300 dark:shadow-xl dark:shadow-gray-900 bg-gray-50 dark:bg-gray-800 rounded-xl ">
+						<EvolutionChain chain={evolutionChain} />
+					</div>
+				</div>
+			</div>
+		</>
+	);
+
+
+}
+
+export default CardDetail;

@@ -7,7 +7,7 @@ import Home from "./pages/Home";
 import Pokedex from "./pages/Pokedex";
 import Error404 from "./pages/errors/Error404";
 import ScrollTop from "./components/Functions/ScrollTop";
-import CardDetail from "./components/PokemonCard/CardDetail";
+import CardDetail from "./components/PokemonDetail/CardDetail";
 
 function App() {
   return (
