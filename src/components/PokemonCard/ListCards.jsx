@@ -24,6 +24,11 @@ const ListCards = () => {
       </section>
     );
   }
+  const handleChangePage = (change) => {
+    setPage(change)
+    console.log(document.body.scrollHeight);
+    setTimeout(() => { window.scrollTo(0, document.body.scrollHeight) }, 500)
+  }
 
   return (
     <>
@@ -46,7 +51,7 @@ const ListCards = () => {
               <span className="text-sm font-normal text-gray-500 dark:text-gray-400">
                 Showing{" "}
                 <span className="font-semibold text-gray-900 dark:text-white">
-                  {pokemonList.length * page +1}-{pokemonList.length * (page + 1)}
+                  {pokemonList.length * page + 1}-{pokemonList.length * (page + 1)}
                 </span>{" "}
                 of{" "}
                 <span className="font-semibold text-gray-900 dark:text-white">
@@ -56,7 +61,7 @@ const ListCards = () => {
               <div className="inline-flex">
                 {page > 0 && (
                   <button
-                    onClick={() => setPage(page - 1)}
+                    onClick={() => handleChangePage(page - 1)}
                     type="button"
                     className="py-2.5 px-5 mr-2 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
                   >
@@ -64,7 +69,7 @@ const ListCards = () => {
                   </button>
                 )}
                 <button
-                  onClick={() => setPage(page + 1)}
+                  onClick={() => handleChangePage(page + 1)}
                   type="button"
                   className="py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
                 >
