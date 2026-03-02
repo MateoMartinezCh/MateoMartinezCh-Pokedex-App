@@ -26,7 +26,6 @@ const ListCards = () => {
   }
   const handleChangePage = (change) => {
     setPage(change)
-    console.log(document.body.scrollHeight);
     setTimeout(() => { window.scrollTo(0, document.body.scrollHeight) }, 500)
   }
 
