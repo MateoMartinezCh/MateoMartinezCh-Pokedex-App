@@ -1,6 +1,6 @@
 /* import { Flowbite } from "flowbite-react";
- */import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-
+ */
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 // Ajusta estas rutas según dónde hayas movido los archivos
 import Sidebar from "./components/Menus/Navbar";
 import Home from "./pages/Home";
@@ -9,30 +9,46 @@ import Error404 from "./pages/errors/Error404";
 import ScrollTop from "./components/Functions/ScrollTop";
 import CardDetail from "./components/PokemonDetail/CardDetail";
 
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: (
+      <>
+        <header><Sidebar /></header>
+        <Home />
+        <ScrollTop />
+      </>
+    ),
+  },
+  {
+    path: "/pokedex",
+    element: (
+      <>
+        <header><Sidebar /></header>
+        <Pokedex />
+        <ScrollTop />
+      </>
+    ),
+  },
+  {
+    path: "/pokemon/:id",
+    element: (
+      <>
+        <header><Sidebar /></header>
+        <CardDetail />
+        <ScrollTop />
+      </>
+    ),
+  },
+  {
+    path: "*",
+    element: <Error404 />,
+  }
+]);
+
 function App() {
-  return (
-
-    <Router>
-      <main>
-        <header>
-          {/* Menus probablemente contiene tu Navbar lateral o superior */}
-          <Sidebar />
-        </header>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/pokedex" element={<Pokedex />} />
-          <Route path="/pokemon/:id" element={<CardDetail />} />
-
-          {/* Es mejor manejar el 404 con un path="*" para capturar cualquier ruta no definida */}
-          <Route path="*" element={<Error404 />} />
-        </Routes>
-      </main>
-
-      {/* Componente de utilidad para volver arriba */}
-      <ScrollTop />
-    </Router>
-
-  );
+  // 2. Usamos RouterProvider en lugar de <Router>
+  return <RouterProvider router={router} />;
 }
 
 export default App;
