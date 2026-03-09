@@ -1,20 +1,37 @@
 // A functions for get the stats
 function Stat({ quantity }) {
     const statElements = [];
+    const statColor = (fill, quantity) => {
+        const baseStyles = "w-full h-1 mb-4 rounded-full"
+        if (!fill) {
+            return `${baseStyles} dark:bg-gray-600 bg-gray-400`
+        }
+        let colorStyles = "dark:bg-green-500 bg-green-600"
+        
+        if (quantity < 3) {
+            colorStyles = "dark:bg-red-600 bg-red-600"
+        } else if (quantity < 6) {
+
+            colorStyles = "dark:bg-yellow-400 bg-yellow-300"
+        }
+
+        return (baseStyles + " " + colorStyles)
+    }
+
 
     for (let i = 0; i < 15; i++) {
         if (quantity > i) {
             statElements.push(
                 <div
                     key={i}
-                    className="w-full h-1 mb-4 rounded-full dark:bg-red-600 bg-yellow-200 "
+                    className={statColor(true, quantity)}
                 ></div>
             );
         } else {
             statElements.push(
                 <div
                     key={i}
-                    className="w-full h-1 mb-4 rounded-full dark:bg-gray-600 bg-gray-400"
+                    className={statColor(false, quantity)}
                 ></div>
             );
         }
@@ -36,7 +53,7 @@ export function EntireStat(pokemonCard) {
         statElements.push(
             <div key={i}>
                 <Stat quantity={statValue} />
-                <h3 className="dark:text-gray-300 text-center text-sm">{statName}</h3>
+                <h3 className="dark:text-gray-300 text-center text-sm">{statName} {Math.trunc(pokemonCard.stats[i].base_stat)}</h3>
             </div>
         );
     }
