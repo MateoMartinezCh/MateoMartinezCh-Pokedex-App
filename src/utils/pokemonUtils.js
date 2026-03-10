@@ -22,6 +22,10 @@ export const getTypeStyles = (type) => {
 
 	return styles[type] || "";
 };
+export function extractPokemonId(speciesUrl) {
+	const match = speciesUrl.match(/(\d+)\/$/);
+	return match ? match[1] : null;
+}
 
 export const capitalize = (str) =>
 	str ? str.charAt(0).toUpperCase() + str.slice(1) : "";

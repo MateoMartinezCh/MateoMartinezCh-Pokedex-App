@@ -14,12 +14,9 @@
 */
 
 import { Link } from "react-router-dom";
-import { capitalize } from "../../utils/pokemonUtils";
+import { capitalize, extractPokemonId } from "../../utils/pokemonUtils";
 
-function extractPokemonId(speciesUrl) {
-    const match = speciesUrl.match(/(\d+)\/$/);
-    return match ? match[1] : null;
-}
+
 
 function getEvoId(node) {
     return extractPokemonId(node.species.url);
