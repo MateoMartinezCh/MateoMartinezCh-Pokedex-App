@@ -8,12 +8,16 @@ import { BackButton } from "../Icons";
 import { EntireStat } from "./PokemonStats";
 import { EvolutionChain } from "./EvolutionSection";
 import { InfoGrid } from "./InfoGrid";
+import { useState } from "react";
+import usePokemonVarieties from "../../hooks/usePokemonVarieties";
+import PokemonVariants from "./PokemonVariants";
 
 function CardDetail() {
 
 	// States to store the search data by the ID parameter
 	let params = useParams();
 	const pokemonID = params.id;
+	const [viewMode, setViewMode] = useState("evolution");
 
 	// We connect to the api to collect the data in JSON
 	const { pokemon: pokemonCard } = usePokemon(pokemonID)
@@ -21,6 +25,7 @@ function CardDetail() {
 	const { showShiny, showShinyEffect, handleToggleShiny } = useShiny()
 
 	const { pokemonSpecies, evolutionChain, description, category } = usePokemonDetail(pokemonCard)
+	const { varieties } = usePokemonVarieties(pokemonSpecies);
 
 	if (!pokemonCard) {
 		return (
@@ -78,12 +83,42 @@ function CardDetail() {
 					</div>
 				</div>
 				<div className="relative col-span-3 rounded-xl">
-					<h2 className="text-2xl font-semibold dark:text-white mb-4">
-						Evolution Line
-					</h2>
-					<div className="min-h-3/4 px-4 pt-4 shadow-lg shadow-gray-300 dark:shadow-xl dark:shadow-gray-900 bg-gray-50 dark:bg-gray-800 rounded-xl ">
-						<EvolutionChain chain={evolutionChain} />
+					<div className="flex justify-between">
+
+						<button
+							onClick={() => setViewMode("evolution")}
+							className={`text-2xl font-semibold dark:text-white mb-4 ${viewMode === "evolution"
+								? "underline text-white"
+								: ""
+								}`}>
+
+							Evolution Line
+						</button>
+						{console.log(pokemonSpecies?.varieties)
+						}
+						{pokemonSpecies?.varieties?.length > 1 && (
+							<button
+								onClick={() => setViewMode("variants")}
+								className={`text-2xl font-semibold dark:text-white mb-4 ${viewMode === "variants"
+									? "underline text-white"
+									: ""
+									}`}
+							>
+								Variants
+							</button>
+						)}
 					</div>
+					{viewMode === "evolution" && (
+						<div className="min-h-fit px-4 pt-4 shadow-lg shadow-gray-300 dark:shadow-xl dark:shadow-gray-900 bg-gray-50 dark:bg-gray-800 rounded-xl ">
+							<EvolutionChain chain={evolutionChain} />
+						</div>
+					)}
+
+					{viewMode === "variants" && (
+						<div className="min-h-fit px-4 pt-4 shadow-lg shadow-gray-300 dark:shadow-xl dark:shadow-gray-900 bg-gray-50 dark:bg-gray-800 rounded-xl ">
+							<PokemonVariants varieties={varieties} />
+						</div>
+					)}
 				</div>
 			</div>
 		</>
