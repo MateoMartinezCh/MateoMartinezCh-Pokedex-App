@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-
+import { fetchPokemonTypesData } from "../services/pokemonApi";
+/**
+ * 
+ * *Implement 0 effect and half effect on damage 
+ * 
+ */
 export const useWeaknesses = (types = []) => {
 	const [weaknesses, setWeaknesses] = useState([]);
 
@@ -8,17 +13,11 @@ export const useWeaknesses = (types = []) => {
 
 		const fetchWeaknesses = async () => {
 			try {
-				const responses = await Promise.all(
-					types.map((t) =>
-						fetch(`https://pokeapi.co/api/v2/type/${t.type.name}`).then((res) =>
-							res.json(),
-						),
-					),
-				);
+				const alltypes = await fetchPokemonTypesData(types)
 
 				const damageMap = {};
 
-				responses.forEach((typeData) => {
+				alltypes.forEach((typeData) => {
 					const relations = typeData.damage_relations;
 
 					relations.double_damage_from.forEach((t) => {

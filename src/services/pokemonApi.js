@@ -36,3 +36,21 @@ export const fetchPokemonVarieties = async (species) => {
 
 	return Promise.all(promises);
 };
+export const fetchPokemonForms = async (pokemon) => {
+	if (!pokemon?.forms) return [];
+
+	const promises = pokemon.forms.map((pokemon) =>
+		fetchFromAPI(`/pokemon-form/${extractPokemonId(pokemon.url)}`),
+	);
+
+	return Promise.all(promises);
+};
+export const fetchPokemonTypesData = async (types) => {
+	if (!types || types.length === 0) return [];
+
+	const promises = types.map((t) =>
+		fetchFromAPI(`/type/${t.type.name}`),
+	);
+
+	return await Promise.all(promises);
+};
