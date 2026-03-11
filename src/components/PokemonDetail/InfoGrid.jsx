@@ -4,7 +4,7 @@ import { FaWeightHanging, FaRulerVertical } from "react-icons/fa";
 import { BiCategory } from "react-icons/bi";
 
 
-export function InfoGrid({pokemonCard, description, category, pokemonSpecies}) {
+export function InfoGrid({ pokemonCard, description, category, pokemonSpecies }) {
 
     const growthRate = capitalize(pokemonSpecies?.growth_rate?.name) || "No growth rate found";
 
@@ -13,7 +13,7 @@ export function InfoGrid({pokemonCard, description, category, pokemonSpecies}) {
     const hiddenAbility = pokemonCard?.abilities?.find((ability) => ability.is_hidden);
 
     // Si no tenemos los datos, mostramos un mensaje de carga
-    const weaknesses = useWeaknesses(pokemonCard?.types || []);
+    const { weaknesses, resistances, immunities } = useWeaknesses(pokemonCard?.types || []);
     const { priType, secType } = formatPokemonTypes(pokemonCard.types);
     return (
         <>
@@ -149,6 +149,49 @@ export function InfoGrid({pokemonCard, description, category, pokemonSpecies}) {
                                 );
                             })}
                         </div>
+                    </div>
+                </div>
+                <div className="flex flex-col">
+                    <p className="text-sm font-medium dark:text-gray-500 mb-2">
+                        Resistances
+                    </p>
+
+                    <div className="flex flex-wrap items-start gap-y-2">
+                        {resistances.map(({ type, multiplier }) => {
+                            const formatted = type.charAt(0).toUpperCase() + type.slice(1);
+
+                            return (
+                                <div
+                                    key={type}
+                                    className={`leading-none me-2 text-xs font-medium px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(formatted)}`}
+                                >
+                                    {formatted}
+                                    {multiplier !== 0.5 && (
+                                            <span className="ml-1 font-bold text-[10px] uppercase">x{multiplier}</span>
+                                        )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+                <div className="flex flex-col">
+                    <p className="text-sm font-medium dark:text-gray-500 mb-2">
+                        Immunities
+                    </p>
+
+                    <div className="flex flex-wrap items-start gap-y-2">
+                        {immunities.map(({ type }) => {
+                            const formatted = type.charAt(0).toUpperCase() + type.slice(1);
+
+                            return (
+                                <div
+                                    key={type}
+                                    className={`leading-none me-2 text-xs font-medium px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(formatted)}`}
+                                >
+                                    {formatted}
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
             </div>

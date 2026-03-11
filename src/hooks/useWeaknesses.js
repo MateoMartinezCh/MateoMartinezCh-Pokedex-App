@@ -1,23 +1,21 @@
 import { useEffect, useState } from "react";
 import { fetchPokemonTypesData } from "../services/pokemonApi";
-/**
- * 
- * *Implement 0 effect and half effect on damage 
- * 
- */
+
 export const useWeaknesses = (types = []) => {
 	const [weaknesses, setWeaknesses] = useState([]);
+	const [resistances, setResistances] = useState([]);
+	const [immunities, setImmunities] = useState([]);
 
 	useEffect(() => {
 		if (!types.length) return;
 
 		const fetchWeaknesses = async () => {
 			try {
-				const alltypes = await fetchPokemonTypesData(types)
+				const allTypes = await fetchPokemonTypesData(types);
 
 				const damageMap = {};
 
-				alltypes.forEach((typeData) => {
+				allTypes.forEach((typeData) => {
 					const relations = typeData.damage_relations;
 
 					relations.double_damage_from.forEach((t) => {
@@ -33,13 +31,26 @@ export const useWeaknesses = (types = []) => {
 					});
 				});
 
-				const formatted = Object.entries(damageMap)
-					// eslint-disable-next-line no-unused-vars
-					.filter(([_, multiplier]) => multiplier > 1)
-					.map(([type, multiplier]) => ({ type, multiplier }))
-					.sort((a,b)=>b.multiplier-a.multiplier);
+				const weaknessesArr = [];
+				const resistancesArr = [];
+				const immunitiesArr = [];
 
-				setWeaknesses(formatted);
+				Object.entries(damageMap).forEach(([type, multiplier]) => {
+					if (multiplier === 0) {
+						immunitiesArr.push({ type, multiplier });
+					} else if (multiplier > 1) {
+						weaknessesArr.push({ type, multiplier });
+					} else if (multiplier < 1) {
+						resistancesArr.push({ type, multiplier });
+					}
+				});
+
+				weaknessesArr.sort((a, b) => b.multiplier - a.multiplier);
+				resistancesArr.sort((a, b) => a.multiplier - b.multiplier);
+
+				setWeaknesses(weaknessesArr);
+				setResistances(resistancesArr);
+				setImmunities(immunitiesArr);
 			} catch (err) {
 				console.error(err);
 			}
@@ -48,5 +59,9 @@ export const useWeaknesses = (types = []) => {
 		fetchWeaknesses();
 	}, [types]);
 
-	return weaknesses;
+	return {
+		weaknesses,
+		resistances,
+		immunities,
+	};
 };
