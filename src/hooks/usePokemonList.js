@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { fetchPokemonList } from "../services/pokemonApi";
 
 export const usePokemonList = (page) => {
-  const [pokemonList, setPokemonList] = useState(null);
+  const [pokemonList, setPokemonList] = useState([]);
   const [totalResults, setTotalResults] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
