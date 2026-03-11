@@ -39,8 +39,8 @@ export const fetchPokemonVarieties = async (species) => {
 export const fetchPokemonForms = async (pokemon) => {
 	if (!pokemon?.forms) return [];
 
-	const promises = pokemon.forms.map((pokemon) =>
-		fetchFromAPI(`/pokemon-form/${extractPokemonId(pokemon.url)}`),
+	const promises = pokemon.forms.map((form) =>
+		fetchFromAPI(`/pokemon-form/${extractPokemonId(form.url)}`),
 	);
 
 	return Promise.all(promises);
