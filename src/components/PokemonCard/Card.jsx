@@ -6,12 +6,12 @@ import { useShiny } from "../../hooks/useShiny";
 import ShinyStarButton from "../Functions/ShinyStarButton";
 import ShinyEffect from "../Functions/ShinyEffect";
 
-function Card({ pokemonid }) {
+function Card({ pokemonId }) {
 	/* 
 	TODO
 	Tengo que arreglar el skeleton, se ve bien mientras no ha cargado pero una vez que carga da saltos porque no ha terminado de renderizar la imagen
 	 */
-	const { pokemon } = usePokemon(pokemonid);
+	const { pokemon } = usePokemon(pokemonId);
 	const { showShiny, showShinyEffect, handleToggleShiny } =
 		useShiny();
 
