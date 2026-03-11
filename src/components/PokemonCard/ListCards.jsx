@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Card from "./Card";
 import { TbPokeball } from "react-icons/tb";
 import { usePokemonList } from "../../hooks/usePokemonList";
+import { extractPokemonId } from "../../utils/pokemonUtils";
 
 const ListCards = () => {
   const [page, setPage] = useState(0)
@@ -35,7 +36,7 @@ const ListCards = () => {
       <div className="px-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 pt-26">
         {pokemonList.map((pokemon) => (
 
-          < Card key={pokemon.id + pokemon.name} pokemonid={pokemon.name} />
+          < Card key={pokemon.id + pokemon.name} pokemonId={extractPokemonId(pokemon.url)} />
         ))}
       </div>
 
