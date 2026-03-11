@@ -2,14 +2,40 @@ import { extractPokemonId } from "../utils/pokemonUtils";
 
 const BASE_URL = "https://pokeapi.co/api/v2";
 
-async function fetchFromAPI(endpoint) {
-	const response = await fetch(`${BASE_URL}${endpoint}`);
+const cache = new Map();
+const pending = new Map();
 
-	if (!response.ok) {
-		throw new Error(`API error: ${endpoint}`);
+async function fetchFromAPI(endpoint) {
+	if (cache.has(endpoint)) {
+		return cache.get(endpoint);
 	}
 
-	return response.json();
+	if (pending.has(endpoint)) {
+		return pending.get(endpoint);
+	}
+	console.log("Apicall");
+	
+
+	const promise = fetch(`${BASE_URL}${endpoint}`)
+		.then((response) => {
+			if (!response.ok) {
+				throw new Error(`API error: ${endpoint}`);
+			}
+			return response.json();
+		})
+		.then((data) => {
+			cache.set(endpoint, data);
+			pending.delete(endpoint);
+			return data;
+		})
+		.catch((error) => {
+			pending.delete(endpoint);
+			throw error;
+		});
+
+	pending.set(endpoint, promise);
+
+	return promise;
 }
 
 export const fetchPokemonById = (id) => {
@@ -30,8 +56,8 @@ export const fetchPokemonList = (offset = 0, limit = 20) => {
 export const fetchPokemonVarieties = async (species) => {
 	if (!species?.varieties) return [];
 
-	const promises = species.varieties.map(v =>
-		fetchFromAPI(`/pokemon/${extractPokemonId(v.pokemon.url)}`)
+	const promises = species.varieties.map((v) =>
+		fetchFromAPI(`/pokemon/${extractPokemonId(v.pokemon.url)}`),
 	);
 
 	return Promise.all(promises);
@@ -48,9 +74,7 @@ export const fetchPokemonForms = async (pokemon) => {
 export const fetchPokemonTypesData = async (types) => {
 	if (!types || types.length === 0) return [];
 
-	const promises = types.map((t) =>
-		fetchFromAPI(`/type/${t.type.name}`),
-	);
+	const promises = types.map((t) => fetchFromAPI(`/type/${t.type.name}`));
 
 	return await Promise.all(promises);
 };
