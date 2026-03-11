@@ -3,25 +3,32 @@ import { fetchPokemonById } from "../services/pokemonApi";
 
 export const usePokemon = (id) => {
 	const [pokemon, setPokemon] = useState(null);
-	const [loading, setLoading] = useState(null);
+	const [loading, setLoading] = useState(true);
 	const [error, setError] = useState(null);
 
 	useEffect(() => {
 		let cancelled = false;
 
-		const getPokemon = async () => {
+		async function load() {
 			try {
 				setLoading(true);
 				const data = await fetchPokemonById(id);
-				if (!cancelled) setPokemon(data);
-			} catch (err) {
-				if (!cancelled) setError(err.message);
-			} finally {
-				if (!cancelled) setLoading(false);
-			}
-		};
 
-		getPokemon();
+				if (!cancelled) {
+					setPokemon(data);
+				}
+			} catch (err) {
+				if (!cancelled) {
+					setError(err.message);
+				}
+			} finally {
+				if (!cancelled) {
+					setLoading(false);
+				}
+			}
+		}
+
+		load();
 
 		return () => {
 			cancelled = true;
