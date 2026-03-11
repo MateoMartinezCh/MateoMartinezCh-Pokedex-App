@@ -151,49 +151,53 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
                         </div>
                     </div>
                 </div>
-                <div className="flex flex-col">
-                    <p className="text-sm font-medium dark:text-gray-500 mb-2">
-                        Resistances
-                    </p>
+                {resistances?.length > 0 &&
+                    <div className="flex flex-col">
+                        <p className="text-sm font-medium dark:text-gray-500 mb-2">
+                            Resistances
+                        </p>
 
-                    <div className="flex flex-wrap items-start gap-y-2">
-                        {resistances.map(({ type, multiplier }) => {
-                            const formatted = type.charAt(0).toUpperCase() + type.slice(1);
+                        <div className="flex flex-wrap items-start gap-y-2">
+                            {resistances.map(({ type, multiplier }) => {
+                                const formatted = type.charAt(0).toUpperCase() + type.slice(1);
 
-                            return (
-                                <div
-                                    key={type}
-                                    className={`leading-none me-2 text-xs font-medium px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(formatted)}`}
-                                >
-                                    {formatted}
-                                    {multiplier !== 0.5 && (
+                                return (
+                                    <div
+                                        key={type}
+                                        className={`leading-none me-2 text-xs font-medium px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(formatted)}`}
+                                    >
+                                        {formatted}
+                                        {multiplier !== 0.5 && (
                                             <span className="ml-1 font-bold text-[10px] uppercase">x{multiplier}</span>
                                         )}
-                                </div>
-                            );
-                        })}
+                                    </div>
+                                );
+                            })}
+                        </div>
                     </div>
-                </div>
-                <div className="flex flex-col">
-                    <p className="text-sm font-medium dark:text-gray-500 mb-2">
-                        Immunities
-                    </p>
+                }
+                {immunities?.length > 0 &&
+                    <div className="flex flex-col">
+                        <p className="text-sm font-medium dark:text-gray-500 mb-2">
+                            Immunities
+                        </p>
 
-                    <div className="flex flex-wrap items-start gap-y-2">
-                        {immunities.map(({ type }) => {
-                            const formatted = type.charAt(0).toUpperCase() + type.slice(1);
+                        <div className="flex flex-wrap items-start gap-y-2">
+                            {immunities.map(({ type }) => {
+                                const formatted = type.charAt(0).toUpperCase() + type.slice(1);
 
-                            return (
-                                <div
-                                    key={type}
-                                    className={`leading-none me-2 text-xs font-medium px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(formatted)}`}
-                                >
-                                    {formatted}
-                                </div>
-                            );
-                        })}
+                                return (
+                                    <div
+                                        key={type}
+                                        className={`leading-none me-2 text-xs font-medium px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(formatted)}`}
+                                    >
+                                        {formatted}
+                                    </div>
+                                );
+                            })}
+                        </div>
                     </div>
-                </div>
+                }
             </div>
         </>
     )
