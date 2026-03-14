@@ -13,6 +13,7 @@ import usePokemonVarieties from "../../hooks/usePokemonVarieties";
 import PokemonVariants from "./PokemonVariants";
 import usePokemonForms from "../../hooks/usePokemonForms";
 import PokemonForms from "./PokemonForms";
+import { getPokemonImages } from "../../utils/pokemonUtils";
 
 function CardDetail() {
 
@@ -37,9 +38,7 @@ function CardDetail() {
 			</div>)
 	}
 
-	const baseImage = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/";
-	const pokemonImage = baseImage + pokemonCard.id + ".png";
-	const pokemonShinyImage = baseImage + "shiny/" + pokemonCard.id + ".png";
+	const {pokemonImage, pokemonShinyImage} = getPokemonImages(pokemonCard, "")
 
 	return (
 		<>
@@ -105,7 +104,7 @@ function CardDetail() {
 									: ""
 									}`}
 							>
-								Forms
+								Different Color Forms
 							</button>
 						)}
 						{pokemonSpecies?.varieties?.length > 1 && (
@@ -116,7 +115,7 @@ function CardDetail() {
 									: ""
 									}`}
 							>
-								Variants
+								Mega-Gmax-Fusions...
 							</button>
 						)}
 					</div>

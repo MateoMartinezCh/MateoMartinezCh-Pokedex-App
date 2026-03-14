@@ -37,3 +37,23 @@ export const formatPokemonTypes = (typesArray) => {
 
 	return { priType, secType };
 };
+export function getPokemonImages(pokemon, specific = "") {
+	if (!pokemon) return;
+	if (specific) {
+		const pokemonImage = pokemon.sprites.other[specific].front_default
+			? pokemon.sprites.other[specific].front_default
+			: pokemon.sprites.other["official-artwork"].front_default;
+		const pokemonShinyImage = pokemon.sprites.other[specific].front_shiny
+			? pokemon.sprites.other[specific].front_shiny
+			: pokemon.sprites.other["official-artwork"].front_shiny;
+		return { pokemonImage, pokemonShinyImage };
+	}
+	const pokemonImage = pokemon.sprites.other.home.front_default
+		? pokemon.sprites.other.home.front_default
+		: pokemon.sprites.other["official-artwork"].front_default;
+	const pokemonShinyImage = pokemon.sprites.other.home.front_shiny
+		? pokemon.sprites.other.home.front_shiny
+		: pokemon.sprites.other["official-artwork"].front_shiny;
+
+	return { pokemonImage, pokemonShinyImage };
+}

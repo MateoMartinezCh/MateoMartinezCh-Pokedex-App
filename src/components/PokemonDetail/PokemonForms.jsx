@@ -1,17 +1,13 @@
-import { Link } from "react-router-dom";
-
-function getImage(pokemon) {    
-    return pokemon.sprites.front_default ? pokemon.sprites.front_default : null ;
+function getImage(pokemon) {
+    return pokemon.sprites.front_default ? pokemon.sprites.front_default : null;
 }
 
 export default function PokemonForms({ forms }) {
     return (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {forms.map((pokemon) => (
-                <Link
-                    key={pokemon.id}
-                    to={`/pokemon/${pokemon.id}`}
-                    className="flex flex-col items-center p-4 mb-4 rounded-3xl bg-gray-700 hover:bg-gray-600 transition"
+                <button
+                    key={pokemon.id} className="flex flex-col items-center p-4 mb-4 rounded-3xl bg-gray-700 hover:bg-gray-600 transition"
                 >
                     <img
                         src={getImage(pokemon)}
@@ -24,7 +20,7 @@ export default function PokemonForms({ forms }) {
                     </p>
                     <span className="dark:text-gray-400 font-medium">#{String(pokemon.id).padStart(4, "0")}</span>
 
-                </Link>
+                </button>
             ))}
         </div>
     );
