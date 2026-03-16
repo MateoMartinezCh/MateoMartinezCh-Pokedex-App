@@ -13,8 +13,6 @@ async function fetchFromAPI(endpoint) {
 	if (pending.has(endpoint)) {
 		return pending.get(endpoint);
 	}
-	console.log("Apicall");
-	
 
 	const promise = fetch(`${BASE_URL}${endpoint}`)
 		.then((response) => {
@@ -77,4 +75,7 @@ export const fetchPokemonTypesData = async (types) => {
 	const promises = types.map((t) => fetchFromAPI(`/type/${t.type.name}`));
 
 	return await Promise.all(promises);
+};
+export const fetchAllPokemon = () => {
+	return fetchFromAPI(`/pokemon?limit=3000`);
 };
