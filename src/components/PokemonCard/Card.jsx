@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { AiFillStar } from "react-icons/ai";
-import { formatPokemonTypes, getTypeStyles } from "../../utils/pokemonUtils";
+import { formatPokemonTypes, getPokemonImages, getTypeStyles } from "../../utils/pokemonUtils";
 import { usePokemon } from "../../hooks/usePokemon";
 import { useShiny } from "../../hooks/useShiny";
 import ShinyStarButton from "../Functions/ShinyStarButton";
@@ -12,8 +12,7 @@ function Card({ pokemonId }) {
 	Tengo que arreglar el skeleton, se ve bien mientras no ha cargado pero una vez que carga da saltos porque no ha terminado de renderizar la imagen
 	 */
 	const { pokemon } = usePokemon(pokemonId);
-	const { showShiny, showShinyEffect, handleToggleShiny } =
-		useShiny();
+	const { showShiny, showShinyEffect, handleToggleShiny } = useShiny();
 
 	if (!pokemon) {
 		return (
@@ -44,12 +43,8 @@ function Card({ pokemonId }) {
 		);
 	}
 
-	const baseImage =
-		"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/";
-	const image = showShiny
-		? `${baseImage}shiny/${pokemon.id}.png`
-		: `${baseImage}${pokemon.id}.png`;
-	// If we don't have the data, we show a loading message
+	const { pokemonImage, pokemonShinyImage } = getPokemonImages(pokemon, "")
+
 	const { priType, secType } = formatPokemonTypes(pokemon.types);
 
 	// We return the Card of the pokemon with the details
@@ -65,11 +60,15 @@ function Card({ pokemonId }) {
 
 			<Link to={`/pokemon/${pokemon.id}`}>
 				<div className="relative flex justify-center items-center ">
-					<img src={image} alt={pokemon.name} className="z-10 select-none" />
 					<img
-						src={image}
+						src={showShiny ? pokemonShinyImage : pokemonImage}
 						alt={pokemon.name}
-						className={"absolute top-0 blur-md z-0 select-none"}
+						className="z-10 select-none"
+					/>
+					<img
+						src={showShiny ? pokemonShinyImage : pokemonImage}
+						alt={pokemon.name}
+						className="absolute top-0 blur-md z-0 select-none"
 					/>
 					{showShinyEffect && <ShinyEffect />}
 				</div>
