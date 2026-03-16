@@ -7,13 +7,10 @@ function Stat({ quantity }) {
             return `${baseStyles} dark:bg-gray-600 bg-gray-400`
         }
         let colorStyles = "dark:bg-green-500 bg-green-600"
-        
-        if (quantity < 3) {
-            colorStyles = "dark:bg-red-600 bg-red-600"
-        } else if (quantity < 6) {
 
-            colorStyles = "dark:bg-yellow-400 bg-yellow-300"
-        }
+        if (quantity < 3) colorStyles = "dark:bg-red-600 bg-red-600"
+        else if (quantity < 6) colorStyles = "dark:bg-yellow-400 bg-yellow-300"
+        else if (quantity >= 14) colorStyles = "dark:bg-blue-700 bg-blue-700"
 
         return (baseStyles + " " + colorStyles)
     }
