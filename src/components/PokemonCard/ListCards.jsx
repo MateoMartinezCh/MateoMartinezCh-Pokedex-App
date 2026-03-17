@@ -78,10 +78,10 @@ const ListCards = () => {
           <div className="w-full p-4">
             <div className="relative overflow-hidden rounded-xl shadow-md dark:bg-gray-800">
               <nav
-                className="flex flex-col items-start justify-between p-4 pr-14 space-y-3 md:flex-row md:items-center md:space-y-0"
+                className="flex flex-row justify-between items-center p-4 pr-14"
                 aria-label="Table navigation"
               >
-                <span className="text-sm font-normal text-gray-500 dark:text-gray-400">
+                <span className="text-sm font-normal items-center text-gray-500 dark:text-gray-400">
                   Showing{" "}
                   <span className="font-semibold text-gray-900 dark:text-white">
                     {pokemonList.length * page + 1}-{pokemonList.length * (page + 1)}
