@@ -7,22 +7,13 @@ import { DarkThemeToggle } from "flowbite-react";
 export default function Navbar() {
 	const location = useLocation();
 
-	// Estilo para los enlaces activos
-	const linkStyle = (path) =>
-		`text-sm uppercase tracking-widest transition-colors ${location.pathname === path 
-			? "flex flex-col items-center p-3 rounded-lg bg-gray-200 dark:bg-gray-700 text-black dark:text-white"
-			: "flex flex-col items-center p-3 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 hover:text-black dark:hover:text-white"
-		}`;
-
 	return (
 		<nav className="fixed top-0 z-50 w-full bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700 transition-colors duration-300 pt-1 pb-4 items-center content-center justify-center">
 			<div className="mx-auto px-4 h-18">
-				{/* Contenedor Grid de 3 columnas para centrado perfecto */}
 				<div className="grid grid-cols-3 items-center h-full">
 
-					{/* 1. Izquierda: Enlace Home */}
 					<div className="flex justify-end pr-8">
-						<Link to="/" className={linkStyle("/")}>
+						<Link to="/" className="text-sm uppercase tracking-widest flex flex-col items-center p-2 rounded-lg dark:text-white hover:bg-slate-700">
 
 							{location.pathname === "/" ? (
 								<PokeballIconFilled />
@@ -34,7 +25,6 @@ export default function Navbar() {
 						</Link>
 					</div>
 
-					{/* 2. Centro: Logo (también redirige a Home) */}
 					<div className="flex justify-center">
 						<Link to="/" className="flex items-center transform transition-transform hover:scale-130">
 							<img
@@ -45,21 +35,18 @@ export default function Navbar() {
 						</Link>
 					</div>
 
-					{/* 3. Derecha: Enlace Pokedex */}
 					<div className="flex items-center justify-between">
-						{/* Pokedex */}
-						<Link to="/pokedex" className={linkStyle("/pokedex")}>
-							{location.pathname === "/pokedex" ? (
+						<Link to="/pokedex" className="text-sm uppercase tracking-widest flex flex-col items-center p-2 rounded-lg dark:text-white hover:bg-slate-700">
+							{location.pathname === "/pokedex" || location.pathname.includes("/pokemon") ? (
 								<PokedexIconFilled />
 							) : (
 								<PokedexIcon />
 							)}
-							
-							
+
+
 							<span className="text-md">Pokedex</span>
 						</Link>
-						{/* Dark Mode Toggler */}
-						<DarkThemeToggle className="mr-8 dark:text-amber-500 text-amber-200 scale-[1.7]"  />
+						<DarkThemeToggle className="mr-8 dark:text-amber-500 text-amber-200 scale-[1.7]" />
 					</div>
 				</div>
 			</div>

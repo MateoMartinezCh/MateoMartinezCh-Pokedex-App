@@ -12,7 +12,6 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
 
     const hiddenAbility = pokemonCard?.abilities?.find((ability) => ability.is_hidden);
 
-    // Si no tenemos los datos, mostramos un mensaje de carga
     const { weaknesses, resistances, immunities } = useWeaknesses(pokemonCard?.types || []);
     const { priType, secType } = formatPokemonTypes(pokemonCard.types);
     return (
@@ -36,7 +35,7 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
                         <FaWeightHanging className="dark:text-gray-100 text-2xl" />
                     </div>
                     <div className="flex flex-col justify-between">
-                        <p className="text-md font-medium dark:text-gray-500">Weight</p>
+                        <p className="text-md font-medium dark:text-gray-100">Weight</p>
                         <p className="text-2xl font-semibold dark:text-white">
                             {pokemonCard.weight / 10} KG
                         </p>
@@ -47,7 +46,7 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
                         <FaRulerVertical className="dark:text-gray-100 text-2xl" />
                     </div>
                     <div className="flex flex-col justify-between">
-                        <p className="text-md font-medium dark:text-gray-500">Height</p>
+                        <p className="text-md font-medium dark:text-gray-100">Height</p>
                         <p className="text-2xl font-semibold dark:text-gray-100">
                             {pokemonCard.height / 10} M
                         </p>
@@ -58,7 +57,7 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
                         <BiCategory className="dark:text-gray-100 text-2xl" />
                     </div>
                     <div className="flex flex-col justify-between">
-                        <p className="text-md font-medium dark:text-gray-500">
+                        <p className="text-md font-medium dark:text-gray-100">
                             Category
                         </p>
                         <p className="text-2xl font-semibold dark:text-gray-100">
@@ -69,34 +68,34 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
             </div>
             <div className="grid grid-cols-3 gap-y-8 mt-10">
                 <div className="flex flex-col">
-                    <p className="text-sm font-medium dark:text-gray-500 mb-2">
+                    <p className="text-sm font-medium dark:text-gray-100 mb-2">
                         Ability
                     </p>
-                    <p className="text-md font-medium dark:text-white capitalize">
+                    <p className="text-md font-medium dark:text-gray-300 capitalize">
                         {abilities}
                     </p>
                 </div>
                 <div className="flex flex-col">
-                    <p className="text-sm font-medium dark:text-gray-500 mb-2">
+                    <p className="text-sm font-medium dark:text-gray-100 mb-2">
                         Hidden Ability
                     </p>
-                    <p className="text-md font-medium dark:text-white capitalize">
+                    <p className="text-md font-medium dark:text-gray-300 capitalize">
                         {hiddenAbility ? hiddenAbility.ability.name : "None"}
                     </p>
                 </div>
                 <div className="flex flex-col">
-                    <p className="text-sm font-medium dark:text-gray-500 mb-2">
+                    <p className="text-sm font-medium dark:text-gray-100 mb-2">
                         Type
                     </p>
                     <div className="text-md font-medium dark:text-white capitalize">
                         <div className="flex">
                             <p
-                                className={`leading-none me-2 text-xs font-medium mr-2 px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(priType)}`}
+                                className={`leading-none me-2 text-sm font-medium mr-2 px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(priType)}`}
                             >
                                 {priType}
                             </p>
                             <p
-                                className={`leading-none me-2 text-xs font-medium mr-2 px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(secType)}`}
+                                className={`leading-none me-2 text-sm font-medium mr-2 px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(secType)}`}
                             >
                                 {secType}
                             </p>
@@ -104,31 +103,25 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
                     </div>
                 </div>
                 <div className="flex flex-col">
-                    <p className="text-sm font-medium dark:text-gray-500 mb-2">
+                    <p className="text-sm font-medium dark:text-gray-100 mb-2">
                         Hatch Time
                     </p>
-                    <p className="text-md font-medium dark:text-white capitalize">
+                    <p className="text-md font-medium dark:text-gray-300 capitalize">
                         {pokemonSpecies
                             ? pokemonSpecies.hatch_counter * 255 + " Steps"
                             : "None"}
                     </p>
                 </div>
                 <div className="flex flex-col">
-                    <p className="text-sm font-medium dark:text-gray-500 mb-2">
+                    <p className="text-sm font-medium dark:text-gray-100 mb-2">
                         Growth Rate
                     </p>
-                    {/* - Erratic: 600,000 exp at level 100
-                				- Fast: 800,000 exp at level 100
-               					- medium fast: 1,000,000 exp at level 100
-                  				- medium slow: 1,059,860 exp at level 100
-                  				- slow: 1,250,000 exp at level 100
-                  				- Fluctuating: 1,640,000 exp at level 100 */}
-                    <p className="text-md font-medium dark:text-white">
+                    <p className="text-md font-medium dark:text-gray-300">
                         {growthRate}
                     </p>
                 </div>
                 <div className="flex flex-col">
-                    <p className="text-sm font-medium dark:text-gray-500 mb-2">
+                    <p className="text-sm font-medium dark:text-gray-100 mb-2">
                         Weaknesses
                     </p>
                     <div className="text-md font-medium dark:text-white">
@@ -139,11 +132,11 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
                                 return (
                                     <div
                                         key={type}
-                                        className={`leading-none me-2 text-xs font-medium px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(formatted)}`}
+                                        className={`leading-none me-2 text-sm font-medium px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(formatted)}`}
                                     >
                                         {formatted}
                                         {multiplier !== 2 && (
-                                            <span className="ml-1 font-bold text-[10px] uppercase">x{multiplier}</span>
+                                            <span className="ml-1 font-bold text-xs uppercase">X{multiplier}</span>
                                         )}
                                     </div>
                                 );
@@ -153,7 +146,7 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
                 </div>
                 {resistances?.length > 0 &&
                     <div className="flex flex-col">
-                        <p className="text-sm font-medium dark:text-gray-500 mb-2">
+                        <p className="text-sm font-medium dark:text-gray-100 mb-2">
                             Resistances
                         </p>
 
@@ -164,11 +157,11 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
                                 return (
                                     <div
                                         key={type}
-                                        className={`leading-none me-2 text-xs font-medium px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(formatted)}`}
+                                        className={`leading-none me-2 text-sm font-medium px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(formatted)}`}
                                     >
                                         {formatted}
                                         {multiplier !== 0.5 && (
-                                            <span className="ml-1 font-bold text-[10px] uppercase">x{multiplier}</span>
+                                            <span className="ml-1 font-bold text-xs uppercase">X{multiplier}</span>
                                         )}
                                     </div>
                                 );
@@ -178,7 +171,7 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
                 }
                 {immunities?.length > 0 &&
                     <div className="flex flex-col">
-                        <p className="text-sm font-medium dark:text-gray-500 mb-2">
+                        <p className="text-sm font-medium dark:text-gray-100 mb-2">
                             Immunities
                         </p>
 
@@ -189,7 +182,7 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
                                 return (
                                     <div
                                         key={type}
-                                        className={`leading-none me-2 text-xs font-medium px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(formatted)}`}
+                                        className={`leading-none me-2 text-sm font-medium px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(formatted)}`}
                                     >
                                         {formatted}
                                     </div>
