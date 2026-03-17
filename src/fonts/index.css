@@ -61,7 +61,6 @@
   font-style: black;
 }
 
-/* Poppins */
 @font-face {
   font-family: "Poppins";
   src: url("./Poppins-Thin.ttf") format("ttf");

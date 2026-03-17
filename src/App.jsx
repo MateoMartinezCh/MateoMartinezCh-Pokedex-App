@@ -1,7 +1,4 @@
-/* import { Flowbite } from "flowbite-react";
- */
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-// Ajusta estas rutas según dónde hayas movido los archivos
 import Sidebar from "./components/Menus/Navbar";
 import Home from "./pages/Home";
 import Pokedex from "./pages/Pokedex";

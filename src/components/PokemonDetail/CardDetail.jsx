@@ -86,11 +86,11 @@ function CardDetail() {
 					</div>
 				</div>
 				<div className="relative col-span-3 rounded-xl">
-					<div className="flex flex-row justify-between ">
+					<div className="flex flex-row justify-between">
 
 						<button
 							onClick={() => setViewMode("evolution")}
-							className={`text-2xl font-semibold dark:text-white my-4 ${viewMode === "evolution"
+							className={`text-2xl font-semibold dark:text-white my-4 hover:text-indigo-400 ${viewMode === "evolution"
 								? "underline text-white"
 								: ""
 								}`}>
@@ -100,7 +100,7 @@ function CardDetail() {
 						{pokemonCard?.forms?.length > 1 && (
 							<button
 								onClick={() => setViewMode("Forms")}
-								className={`text-2xl font-semibold dark:text-white my-4 ${viewMode === "Forms"
+								className={`text-2xl font-semibold dark:text-white my-4 hover:text-indigo-400 ${viewMode === "Forms"
 									? "underline text-white"
 									: ""
 									}`}
@@ -111,7 +111,7 @@ function CardDetail() {
 						{pokemonSpecies?.varieties?.length > 1 && (
 							<button
 								onClick={() => setViewMode("variants")}
-								className={`text-2xl font-semibold dark:text-white my-4 ${viewMode === "variants"
+								className={`text-2xl font-semibold dark:text-white my-4 hover:text-indigo-400 ${viewMode === "variants"
 									? "underline text-white"
 									: ""
 									}`}

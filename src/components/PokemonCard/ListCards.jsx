@@ -61,7 +61,6 @@ const ListCards = () => {
           className="w-full p-3 rounded-lg border text-center focus:placeholder:text-transparent dark:text-white dark:bg-gray-800 dark:border-gray-700"
         />
       </div>
-      {/* List cards */}
       <div className="px-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {search
           ? filteredPokemon.map((pokemon) => (
@@ -75,7 +74,6 @@ const ListCards = () => {
           ))}
       </div>
       {!search && (
-        /* Pagination */
         < section className="flex items-center">
           <div className="w-full p-4">
             <div className="relative overflow-hidden rounded-xl shadow-md dark:bg-gray-800">

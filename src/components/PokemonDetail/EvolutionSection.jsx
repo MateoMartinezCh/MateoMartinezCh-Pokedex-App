@@ -10,7 +10,6 @@
 *? 7 -> Deoxys
 *? 8 -> Manejo de Mega Evoluciones
 *
-* TODO HACER UN SWITCH PARA SEGÚN EL TIPO DE LÍNEA PINTAR UNA COSA U OTRA
 */
 
 import { Link } from "react-router-dom";
