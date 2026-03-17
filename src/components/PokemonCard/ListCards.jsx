@@ -54,6 +54,7 @@ const ListCards = () => {
         <input
           type="text"
           id="pokemon-searcher"
+          autoComplete="off"
           placeholder="Search Pokémon by name or number..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
