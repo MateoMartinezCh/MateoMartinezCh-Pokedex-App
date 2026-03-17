@@ -3,6 +3,9 @@ import { AiFillStar } from "react-icons/ai";
 import { useShiny } from "../../hooks/useShiny";
 import ShinyStarButton from "../Functions/ShinyStarButton";
 import ShinyEffect from "../Functions/ShinyEffect";
+import { getPokemonImagePriority } from "../../utils/pokemonUtils";
+import Silueta from "../../assets/Silueta.png";
+
 
 function FilteredCard({ pokemon }) {
     /* 
@@ -40,14 +43,22 @@ function FilteredCard({ pokemon }) {
         );
     }
 
-    const baseImage =
-        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/";
-    const image = showShiny
-        ? `${baseImage}shiny/${pokemon.id}.png`
-        : `${baseImage}${pokemon.id}.png`;
+    const image = getPokemonImagePriority(pokemon.id, showShiny);
+    const handleError = (e) => {
+        const currentSrc = e.target.src;
 
-    /* // If we don't have the data, we show a loading message
-    const { priType, secType } = formatPokemonTypes(pokemon.types); */
+        if (currentSrc === image.home) {
+            // Si falló la de Home, intenta la Official
+            e.target.src = image.official;
+        } else if (currentSrc === image.official) {
+            // Si falló la Official, intenta la Default
+            e.target.src = image.default;
+        } else {
+            // Si todo falla, pon una imagen de placeholder o silueta
+            e.target.src = Silueta;
+            e.target.onerror = null; // Para evitar bucles infinitos
+        }
+    };
 
     // We return the Card of the pokemon with the details
     return (
@@ -61,12 +72,18 @@ function FilteredCard({ pokemon }) {
             </div>
 
             <Link to={`/pokemon/${pokemon.id}`}>
-                <div className="relative flex justify-center items-center ">
-                    <img src={image} alt={pokemon.name} className="z-10 select-none" />
+                <div className="relative flex justify-center items-center">
                     <img
-                        src={image}
+                        src={image.home}
                         alt={pokemon.name}
-                        className={"absolute top-0 blur-md z-0 select-none"}
+                        className="z-10 select-none w-full h-full"
+                        onError={handleError}
+                    />
+                    <img
+                        src={image.home}
+                        alt={pokemon.name}
+                        className={"absolute top-0 blur-md z-0 select-none w-full h-full"}
+                        onError={handleError}
                     />
                     {showShinyEffect && <ShinyEffect />}
                 </div>

@@ -28,8 +28,9 @@ function CardDetail() {
 	const { showShiny, showShinyEffect, handleToggleShiny } = useShiny()
 
 	const { pokemonSpecies, evolutionChain, description, category } = usePokemonDetail(pokemonCard)
-	const { varieties } = usePokemonVarieties(pokemonSpecies);
+	const { varieties, typeNames } = usePokemonVarieties(pokemonSpecies);
 	const { forms } = usePokemonForms(pokemonCard);
+	const varietyType = [...typeNames].join(" - ")
 
 	if (!pokemonCard) {
 		return (
@@ -38,7 +39,7 @@ function CardDetail() {
 			</div>)
 	}
 
-	const {pokemonImage, pokemonShinyImage} = getPokemonImages(pokemonCard, "")
+	const { pokemonImage, pokemonShinyImage } = getPokemonImages(pokemonCard, "")
 
 	return (
 		<>
@@ -104,7 +105,7 @@ function CardDetail() {
 									: ""
 									}`}
 							>
-								Different Color Forms
+								Different Forms/Colors
 							</button>
 						)}
 						{pokemonSpecies?.varieties?.length > 1 && (
@@ -115,7 +116,7 @@ function CardDetail() {
 									: ""
 									}`}
 							>
-								Mega-Gmax-Fusions...
+								{varietyType}
 							</button>
 						)}
 					</div>

@@ -57,3 +57,34 @@ export function getPokemonImages(pokemon, specific = "") {
 
 	return { pokemonImage, pokemonShinyImage };
 }
+export function classifyPokemonForm(name = "") {
+	const lower = name.toLowerCase();
+
+	const rules = {
+		Mega: ["mega"],
+		Gigantamax: ["gmax"],
+		Regional: ["alola", "galar", "hisui", "paldea"],
+		Totem: ["totem"],
+		Cosmetic: ["starter"],
+		Fusion: ["fused", "fusion", "black", "white"],
+		Primal: ["primal"],
+		Eternamax: ["eternamax"],
+		Forms: ["-"],
+	};
+
+	for (const [category, keywords] of Object.entries(rules)) {
+		if (keywords.some((word) => lower.includes(word))) {
+			return category;
+		}
+	}
+
+	return "default";
+}
+export function getPokemonImagePriority(id, isShiny = false) {
+	const type = isShiny ? "shiny/" : "";
+	return {
+		home: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${type}${id}.png`,
+		official: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${type}${id}.png`,
+		default: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${type}${id}.png`,
+	};
+}
