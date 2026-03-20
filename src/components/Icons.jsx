@@ -91,13 +91,15 @@ export function PokedexIconFilled() {
         </svg>
     )
 }
-export function BackButton() {
+export function BackButton({className = ""}) {
     return (
         <>
             <svg
                 aria-hidden="true"
-                className="w-4 h-4 rotate-180"
+                className={className}
                 fillRule="currentColor"
+                fill="currentColor"
+                stroke="currentColor"
                 viewBox="0 0 20 20"
                 xmlns="http://www.w3.org/2000/svg"
             >

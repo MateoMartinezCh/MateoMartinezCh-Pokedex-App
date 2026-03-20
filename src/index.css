@@ -4,6 +4,56 @@
 @plugin "flowbite/plugin";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  /* --- Colores de Fondo --- */
+  --color-bg-page: var(--bg-page);
+  --color-bg-card: var(--bg-card);
+  --color-bg-card-hover: var(--bg-card-hover);
+  --color-bg-card-button: var(--bg-card-button);
+  --color-bg-card-button-hover: var(--bg-card-button-hover);
+  
+  /* --- Colores de Texto --- */
+  --color-text-main: var(--text-main);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  
+  /* --- Colores de Acento y Bordes --- */
+  --color-accent: var(--text-accent); 
+  --color-border-subtle: var(--border-subtle);
+  --shadow-glow-pokemon: var(--glow-color);
+}
+
+/* --- Definición de Variables por Modo --- */
+:root {
+  /* MODO CLARO */
+  --bg-page: #f8f9fa;      
+  --bg-card: #ffffff;      
+  --bg-card-hover: color-mix(in srgb, var(--bg-card), black 15%);
+  --bg-card-button: #e5e2e2;      
+  --bg-card-button-hover: color-mix(in srgb, var(--bg-card-button), black 15%);
+  --text-main: #1a1d23;    
+  --text-secondary: #2a2d33;    
+  --text-accent: #0059ff;
+  --text-muted: #64748b;   
+  --border-subtle: #e2e8f0;
+  --glow-color: 0 0 20px rgba(78, 58, 58, 0.64);
+}
+
+.dark {
+  /* MODO OSCURO */
+  --bg-page: #0f172b;    
+  --bg-card: #1f2937;    
+  --bg-card-hover: color-mix(in srgb, var(--bg-card), white 10%);
+  --bg-card-button: #374151;    
+  --bg-card-button-hover: color-mix(in srgb, var(--bg-card-button), white 10%);
+  --text-main: #f9fafb;  
+  --text-secondary: #e7eaed;  
+  --text-accent: #2f75f7;
+  --text-muted: #9ca3af;
+  --border-subtle: #374151;
+  --glow-color: 0 0 15px rgba(6, 47, 11, 0.64);
+/*   --glow-color: 0 0 15px rgba(47, 6, 39, 0.64); */
+}
 * {
   box-sizing: border-box;
 }

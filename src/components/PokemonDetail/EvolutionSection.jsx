@@ -93,10 +93,10 @@ function EvolutionNode({ node }) {
                     className="w-40 h-40 lg:w-50 lg:h-50 object-contain relative z-10 transition-transform duration-300 group-hover:scale-110"
                 />
             </div>
-            <p className="capitalize font-bold mt-2 text-gray-800 dark:text-gray-100 group-hover:text-blue-500 transition-colors">
+            <p className="capitalize font-bold mt-2 text-text-main group-hover:text-accent transition-colors">
                 {node.species.name}
             </p>
-            <span className="dark:text-gray-400 font-medium">#{id.padStart(4, '0')}</span>
+            <span className="text-text-muted font-medium">#{id.padStart(4, '0')}</span>
         </Link>
     );
 }
@@ -114,8 +114,8 @@ function EvolutionConnector({ details }) {
                 </span>
             </div>
             {/* Línea con flecha */}
-            <div className="relative w-full h-px bg-gray-300 dark:bg-gray-600 flex items-center justify-center">
-                <div className="absolute right-0 w-2 h-2 border-t-2 border-r-2 border-gray-300 dark:border-gray-600 rotate-45" />
+            <div className="relative w-full h-px bg-gray-800 dark:bg-gray-200 flex items-center justify-center">
+                <div className="absolute right-0 w-2 h-2 border-t-2 border-r-2 border-gray-800 dark:border-gray-200 rotate-45" />
             </div>
         </div>
     );
@@ -146,7 +146,7 @@ function EvolutionBranch({ node }) {
     );
 }
 export function EvolutionChain({ chain }) {
-    if (!chain) return <p className="text-center text-gray-500">Cargando evoluciones...</p>;
+    if (!chain) return <p className="text-center text-text-secondary">Cargando evoluciones...</p>;
 
     return (
         <div className="w-full overflow-x-auto py-12 px-4">

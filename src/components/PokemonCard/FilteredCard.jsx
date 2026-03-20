@@ -16,7 +16,7 @@ function FilteredCard({ pokemon }) {
 
     if (!pokemon) {
         return (
-            <div className="relative p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
+            <div className="relative p-4 bg-bg-card rounded-xl shadow-glow-pokemon ">
                 <div className="flex justify-between z-20">
                     <div className="flex items-center w-full space-x-2">
                         <div className="h-4 bg-gray-200 rounded-full dark:bg-gray-700 w-12"></div>
@@ -62,16 +62,18 @@ function FilteredCard({ pokemon }) {
 
     // We return the Card of the pokemon with the details
     return (
-        <div className="relative p-4 bg-white rounded-xl shadow-md dark:bg-gray-800">
+        <div className="relative group p-4 bg-bg-card border border-border-subtle rounded-2xl shadow-glow-pokemon
+		hover:outline-none hover:ring-2 hover:ring-accent
+		focus-within:outline-none focus-within:ring-2 focus-within:ring-accent">
             <div className="flex justify-between">
-                <span className="text-2xl font-bold text-gray-400">
+                <span className="text-2xl text-text-muted font-bold">
                     #{String(pokemon.id).padStart(4, "0")}
                 </span>
 
                 <ShinyStarButton showShiny={showShiny} onToggle={handleToggleShiny} width="10" height="10" />
             </div>
 
-            <Link to={`/pokemon/${pokemon.id}`}>
+            <Link to={`/pokemon/${pokemon.id}`} className="focus:outline-none">
                 <div className="relative flex justify-center items-center">
                     <img
                         src={image.home}
@@ -89,7 +91,7 @@ function FilteredCard({ pokemon }) {
                 </div>
             </Link>
 
-            <h2 className="text-center mt-4 font-bold capitalize dark:text-white">
+            <h2 className="text-center mt-4 font-bold capitalize text-text-main group-focus-within:text-accent group-hover:text-accent">
                 {pokemon.name}
             </h2>
         </div>

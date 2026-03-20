@@ -50,7 +50,7 @@ const ListCards = () => {
   return (
     <>
       <div className="px-4 mb-6 pt-26">
-        
+
         <input
           type="text"
           id="pokemon-searcher"
@@ -58,7 +58,11 @@ const ListCards = () => {
           placeholder="Search Pokémon by name or number..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full p-3 rounded-lg border text-center focus:placeholder:text-transparent dark:text-white dark:bg-gray-800 dark:border-gray-700"
+          className="w-full p-3
+          border rounded-lg border-border-subtle
+          text-center focus:placeholder:text-transparent text-text-main 
+          bg-bg-card shadow-glow-pokemon
+          focus:outline-none focus:ring-2 focus:ring-accent"
         />
       </div>
       <div className="px-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -76,18 +80,18 @@ const ListCards = () => {
       {!search && (
         < section className="flex items-center">
           <div className="w-full p-4">
-            <div className="relative overflow-hidden rounded-xl shadow-md dark:bg-gray-800">
+            <div className="relative overflow-hidden rounded-xl shadow-glow-pokemon bg-bg-card border border-border-subtle ">
               <nav
                 className="flex flex-row justify-between items-center p-4 pr-14"
                 aria-label="Table navigation"
               >
-                <span className="text-sm font-normal items-center text-gray-500 dark:text-gray-400">
+                <span className="text-sm font-normal items-center text-text-muted">
                   Showing{" "}
-                  <span className="font-semibold text-gray-900 dark:text-white">
+                  <span className="font-semibold text-text-main">
                     {pokemonList.length * page + 1}-{pokemonList.length * (page + 1)}
                   </span>{" "}
                   of{" "}
-                  <span className="font-semibold text-gray-900 dark:text-white">
+                  <span className="font-semibold text-text-main">
                     {totalResults}
                   </span>
                 </span>
@@ -96,7 +100,11 @@ const ListCards = () => {
                     <button
                       onClick={() => handleChangePage(page - 1)}
                       type="button"
-                      className="py-2.5 px-5 mr-2 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+                      className="py-2.5 px-5 mr-2
+                       text-sm font-medium text-text-main focus:text-accent hover:text-accent 
+                       bg-bg-card-button  hover:bg-bg-card-button-hover
+                       border rounded-lg border-border-subtle shadow-glow-pokemon
+                       focus:outline-none focus:ring-2"
                     >
                       Previus
                     </button>
@@ -104,7 +112,11 @@ const ListCards = () => {
                   <button
                     onClick={() => handleChangePage(page + 1)}
                     type="button"
-                    className="py-2.5 px-5 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700"
+                    className="py-2.5 px-5 
+                       text-sm font-medium text-text-main focus:text-accent hover:text-accent 
+                       bg-bg-card-button  hover:bg-bg-card-button-hover
+                       border rounded-lg border-border-subtle shadow-glow-pokemon
+                       focus:outline-none focus:ring-2"
                   >
                     Next
                   </button>

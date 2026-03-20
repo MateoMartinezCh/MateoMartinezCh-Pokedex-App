@@ -43,22 +43,28 @@ function CardDetail() {
 
 	return (
 		<>
-			<div className="w-full mx-auto lg:grid lg:grid-cols-5 p-4 gap-4 mb-4 pt-24">
-				<div className="shadow-xl overflow-hidden relative col-span-2 bg-white dark:bg-gray-800 rounded-xl pb-4 flex justify-center items-center">
+			<div className="w-full mx-auto lg:grid lg:grid-cols-5 p-4 gap-4 mb-4 pt-26">
+				<div className="shadow-glow-pokemon overflow-hidden relative col-span-2 bg-bg-card rounded-xl pb-4 flex justify-center items-center">
 					<div className="absolute top-4 right-4 left-4 z-20 flex justify-between items-center">
 						<Link
 							to="/pokedex"
 							type="button"
-							className="cursor-pointer shadow-xl text-white dark:text-black bg-gray-700 dark:bg-white hover:bg-gray-500 dark:hover:bg-gray-300 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-full text-sm p-2.5 text-center inline-flex items-center"
+							className="cursor-pointer inline-flex text-center items-center p-2.5
+							bg-bg-card-button hover:bg-bg-card-button-hover border border-border-subtle
+							shadow-glow-pokemon focus:ring-3 outline-none
+							rounded-full text-text-main	hover:text-accent focus:text-accent	 font-medium rotate-180"
 						>
-							<BackButton />
+							<BackButton className="w-6 h-6" />
 						</Link>
-						<ShinyStarButton
-							showShiny={showShiny}
-							onToggle={handleToggleShiny}
-							width="10"
-							height="10"
-						/>
+						<button className="outline-none focus:scale-130">
+							<ShinyStarButton
+								showShiny={showShiny}
+								onToggle={handleToggleShiny}
+								className="focuseable"
+								width="10"
+								height="10"
+							/>
+						</button>
 					</div>
 					<div className="relative flex justify-center items-center">
 						<img
@@ -80,8 +86,8 @@ function CardDetail() {
 			</div>
 			<div className="w-full h-full mx-auto lg:grid lg:grid-cols-5 p-4 gap-4 mb-14">
 				<div className="relative col-span-2 ">
-					<h2 className="text-2xl font-semibold dark:text-white mb-4">Stats</h2>
-					<div className="flex items-center justify-center shadow-lg shadow-gray-300 dark:shadow-xl dark:shadow-gray-900 bg-gray-50 dark:bg-gray-800 rounded-xl py-6 px-4">
+					<h2 className="flex items-center text-2xl font-semibold text-text-main h-16">Stats</h2>
+					<div className="flex items-center justify-center py-6 px-4 shadow-glow-pokemon bg-bg-card rounded-xl min-h-fit">
 						{EntireStat(pokemonCard)}
 					</div>
 				</div>
@@ -90,9 +96,9 @@ function CardDetail() {
 
 						<button
 							onClick={() => setViewMode("evolution")}
-							className={`text-2xl font-semibold dark:text-white my-4 hover:text-indigo-400 ${viewMode === "evolution"
-								? "underline text-white"
-								: ""
+							className={`text-2xl font-semibold focus:scale-110 h-16 hover:text-accent focus:outline-none focus:text-accent transition-all ease-out ${viewMode === "evolution"
+								? "underline text-accent"
+								: "text-text-main"
 								}`}>
 
 							Evolution Line
@@ -100,9 +106,9 @@ function CardDetail() {
 						{pokemonCard?.forms?.length > 1 && (
 							<button
 								onClick={() => setViewMode("Forms")}
-								className={`text-2xl font-semibold dark:text-white my-4 hover:text-indigo-400 ${viewMode === "Forms"
-									? "underline text-white"
-									: ""
+								className={`text-2xl font-semibold focus:scale-110 h-16 hover:text-accent focus:outline-none focus:text-accent transition-all ease-out ${viewMode === "Forms"
+									? "underline text-accent"
+									: "text-text-main"
 									}`}
 							>
 								Different Forms/Colors
@@ -111,9 +117,9 @@ function CardDetail() {
 						{pokemonSpecies?.varieties?.length > 1 && (
 							<button
 								onClick={() => setViewMode("variants")}
-								className={`text-2xl font-semibold dark:text-white my-4 hover:text-indigo-400 ${viewMode === "variants"
-									? "underline text-white"
-									: ""
+								className={`text-2xl font-semibold focus:scale-110 h-16 hover:text-accent focus:outline-none focus:text-accent transition-all ease-out ${viewMode === "variants"
+									? "underline text-accent"
+									: "text-text-main"
 									}`}
 							>
 								{varietyType}
@@ -121,18 +127,18 @@ function CardDetail() {
 						)}
 					</div>
 					{viewMode === "evolution" && (
-						<div className="min-h-fit px-4 pt-4 shadow-lg shadow-gray-300 dark:shadow-xl dark:shadow-gray-900 bg-gray-50 dark:bg-gray-800 rounded-xl ">
+						<div className="flex items-center justify-center min-h-fit px-4 pt-4 shadow-glow-pokemon bg-bg-card rounded-xl ">
 							<EvolutionChain chain={evolutionChain} />
 						</div>
 					)}
 
 					{viewMode === "Forms" && (
-						<div className="min-h-fit px-4 pt-4 shadow-lg shadow-gray-300 dark:shadow-xl dark:shadow-gray-900 bg-gray-50 dark:bg-gray-800 rounded-xl ">
+						<div className="flex items-center justify-center min-h-fit px-4 pt-4 shadow-glow-pokemon bg-bg-card rounded-xl ">
 							<PokemonForms forms={forms} />
 						</div>
 					)}
 					{viewMode === "variants" && (
-						<div className="min-h-fit px-4 pt-4 shadow-lg shadow-gray-300 dark:shadow-xl dark:shadow-gray-900 bg-gray-50 dark:bg-gray-800 rounded-xl ">
+						<div className="flex items-center justify-center min-h-fit px-4 pt-4 shadow-glow-pokemon bg-bg-card rounded-xl ">
 							<PokemonVariants varieties={varieties} />
 						</div>
 					)}

@@ -12,8 +12,8 @@ export default function Navbar() {
 			<div className="mx-auto px-4 h-18">
 				<div className="grid grid-cols-3 items-center h-full">
 
-					<div className="flex justify-end pr-8">
-						<Link to="/" className="text-sm uppercase tracking-widest flex flex-col items-center p-2 rounded-lg dark:text-white hover:bg-slate-700">
+					<div className="flex justify-end">
+						<Link to="/" className="text-sm uppercase tracking-wider flex flex-col items-center p-2 rounded-lg text-text-main font-semibold hover:bg-bg-card-button hover:text-accent">
 
 							{location.pathname === "/" ? (
 								<PokeballIconFilled />
@@ -36,7 +36,7 @@ export default function Navbar() {
 					</div>
 
 					<div className="flex items-center justify-between">
-						<Link to="/pokedex" className="text-sm uppercase tracking-widest flex flex-col items-center p-2 rounded-lg dark:text-white hover:bg-slate-700">
+						<Link to="/pokedex" className="text-sm uppercase tracking-wider flex flex-col items-center p-2 rounded-lg text-text-main font-semibold hover:bg-bg-card-button hover:text-accent">
 							{location.pathname === "/pokedex" || location.pathname.includes("/pokemon") ? (
 								<PokedexIconFilled />
 							) : (

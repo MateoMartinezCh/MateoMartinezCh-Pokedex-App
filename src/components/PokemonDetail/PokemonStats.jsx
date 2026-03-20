@@ -4,9 +4,9 @@ function Stat({ quantity }) {
     const statColor = (fill, quantity) => {
         const baseStyles = "w-full h-1 mb-4 rounded-full"
         if (!fill) {
-            return `${baseStyles} dark:bg-gray-600 bg-gray-400`
+            return `${baseStyles} dark:bg-gray-500 bg-gray-600`
         }
-        let colorStyles = "dark:bg-green-500 bg-green-600"
+        let colorStyles = "dark:bg-green-500 bg-green-400"
 
         if (quantity < 3) colorStyles = "dark:bg-red-600 bg-red-600"
         else if (quantity < 6) colorStyles = "dark:bg-yellow-400 bg-yellow-300"
@@ -50,7 +50,7 @@ export function EntireStat(pokemonCard) {
         statElements.push(
             <div key={i}>
                 <Stat quantity={statValue} />
-                <h3 className="dark:text-gray-300 text-center text-sm">{statName} {Math.trunc(pokemonCard.stats[i].base_stat)}</h3>
+                <h3 className="text-text-main text-center text-sm">{statName} {Math.trunc(pokemonCard.stats[i].base_stat)}</h3>
             </div>
         );
     }
