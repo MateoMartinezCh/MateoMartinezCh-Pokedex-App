@@ -69,6 +69,7 @@ export function classifyPokemonForm(name = "") {
 		Fusion: ["fused", "fusion", "black", "white"],
 		Primal: ["primal"],
 		Eternamax: ["eternamax"],
+		Terastal: ["terastal"],
 		Forms: ["-"],
 	};
 
