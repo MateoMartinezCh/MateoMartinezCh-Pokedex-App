@@ -36,7 +36,7 @@ const ListCards = () => {
             Collecting data...
           </h1>
           <p className="font-light text-gray-500 md:text-lg xl:text-xl dark:text-gray-400">
-            Wait while we hunt the pokemons :)
+            Wait while we hunt the pokemons 🐁⚡
           </p>
         </div>
       </section>
@@ -44,7 +44,6 @@ const ListCards = () => {
   }
   const handleChangePage = (change) => {
     setPage(change)
-    setTimeout(() => { window.scrollTo(0, document.body.scrollHeight) }, 500)
   }
 
   return (
