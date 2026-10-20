@@ -24,7 +24,7 @@ const ListCards = () => {
           pokemon.id.includes(query)
         );
       })
-      .slice(0, 32)
+      .slice(0, 100) //tocomit he subido el max para mejores busquedas falta commitearlo
     : [];
 
   if (loading) {
@@ -33,10 +33,10 @@ const ListCards = () => {
         <div className="py-8 px-4 flex flex-col items-center text-center lg:py-16 lg:px-12">
           <TbPokeball className="text-6xl text-gray-400 animate-spin" />
           <h1 className="my-4 text-4xl font-bold tracking-tight leading-none text-gray-900 lg:mb-6 md:text-5xl xl:text-6xl dark:text-white">
-            Collecting data...
+            Capturando los pokémons...
           </h1>
           <p className="font-light text-gray-500 md:text-lg xl:text-xl dark:text-gray-400">
-            Wait while we hunt the pokemons 🐁⚡
+            Espera mientras los capturamos a todos.. 🐁⚡
           </p>
         </div>
       </section>

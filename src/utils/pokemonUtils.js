@@ -29,6 +29,7 @@ export function extractPokemonId(speciesUrl) {
 
 export const capitalize = (str) =>
 	str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
+
 export const formatPokemonTypes = (typesArray) => {
 	if (!typesArray) return { priType: null, secType: null };
 	const types = typesArray.map((t) => t.type.name);
@@ -37,6 +38,7 @@ export const formatPokemonTypes = (typesArray) => {
 
 	return { priType, secType };
 };
+
 export function getPokemonImages(pokemon, specific = "") {
 	if (!pokemon) return;
 	if (specific) {

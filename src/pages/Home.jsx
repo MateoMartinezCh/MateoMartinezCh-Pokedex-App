@@ -1,5 +1,6 @@
 import { FiGithub } from "react-icons/fi";
 import ReactLogo from "../assets/ReactLogo.png";
+import Tailwind from "../assets/b.png";
 
 const Home = () => {
   return (
@@ -32,7 +33,7 @@ const Home = () => {
             </span>
             <div className="grid grid-cols-2 gap-8 mt-8">
               <a
-                href="https://netlify.com/"
+                href="https://es.react.dev"
                 className="mr-5 mb-5 lg:mb-0 hover:text-gray-800 dark:hover:text-gray-400"
               >
                 <img
@@ -43,11 +44,11 @@ const Home = () => {
               </a>
 
               <a
-                href="https://www.mongodb.com/"
+                href="https://tailwindcss.com"
                 className="mr-5 mb-5 lg:mb-0 hover:text-gray-800 dark:hover:text-gray-400"
               >
                 <img
-                  src={ReactLogo}
+                  src={Tailwind}
                   alt="Tailwind Logo"
                   className="transition grayscale opacity-50 hover:grayscale-0 hover:opacity-100"
                 />
