@@ -24,7 +24,7 @@ const ListCards = () => {
           pokemon.id.includes(query)
         );
       })
-      .slice(0, 100) //tocomit he subido el max para mejores busquedas falta commitearlo
+      .slice(0, 100)
     : [];
 
   if (loading) {
