@@ -3,7 +3,13 @@ import Card from "./Card";
 import { TbPokeball } from "react-icons/tb";
 import { usePokemonList } from "../../hooks/usePokemonList";
 import { useAllPokemon } from "../../hooks/useAllPokemons";
-import { extractPokemonId } from "../../utils/pokemonUtils";
+import { usePokemonByType } from "../../hooks/usePokemonByType";
+import {
+  extractPokemonId,
+  POKEMON_TYPES,
+  capitalize,
+  getTypeStyles,
+} from "../../utils/pokemonUtils";
 import FilteredCard from "./FilteredCard";
 
 const ListCards = () => {
@@ -12,20 +18,27 @@ const ListCards = () => {
   const { pokemonList, totalResults, loading } = usePokemonList(page)
 
   const [search, setSearch] = useState("");
+  const [selectedType, setSelectedType] = useState("");
   const { allPokemon } = useAllPokemon();
+  const { typeList, loading: loadingType } = usePokemonByType(selectedType);
 
-  const filteredPokemon = search
-    ? allPokemon
-      .filter((pokemon) => {
-        const query = search.toLowerCase();
+  const isFiltering = Boolean(search || selectedType);
+  const basePokemon = selectedType ? typeList : allPokemon;
+  const query = search.trim().toLowerCase();
 
-        return (
-          pokemon.name.includes(query) ||
-          pokemon.id.includes(query)
-        );
-      })
+  const filteredPokemon = isFiltering
+    ? basePokemon
+      .filter((pokemon) =>
+        !query ||
+        pokemon.name.includes(query) ||
+        pokemon.id.includes(query)
+      )
       .slice(0, 100)
     : [];
+
+  const handleSelectType = (type) => {
+    setSelectedType((current) => (current === type ? "" : type));
+  };
 
   if (loading) {
     return (
@@ -63,10 +76,52 @@ const ListCards = () => {
           bg-bg-card shadow-glow-pokemon
           focus:outline-none focus:ring-2 focus:ring-accent"
         />
+
+        <div className="flex flex-wrap justify-center gap-2 mt-4" role="group" aria-label="Filter by type">
+          <button
+            type="button"
+            onClick={() => setSelectedType("")}
+            aria-pressed={!selectedType}
+            className={`px-3 pt-2.5 pb-2 leading-none text-xs font-medium rounded-md
+              text-text-main bg-bg-card-button hover:bg-bg-card-button-hover border border-border-subtle
+              focus:outline-none ${!selectedType ? "ring-2 ring-accent" : ""}`}
+          >
+            All
+          </button>
+          {POKEMON_TYPES.map((type) => {
+            const isActive = selectedType === type;
+            return (
+              <button
+                key={type}
+                type="button"
+                onClick={() => handleSelectType(type)}
+                aria-pressed={isActive}
+                className={`px-3 pt-2.5 pb-2 leading-none text-xs font-medium rounded-md transition
+                  focus:outline-none ${getTypeStyles(capitalize(type))}
+                  ${isActive ? "ring-2 ring-accent scale-110" : selectedType ? "opacity-50 hover:opacity-100" : ""}`}
+              >
+                {capitalize(type)}
+              </button>
+            );
+          })}
+        </div>
       </div>
+
+      {isFiltering && loadingType && (
+        <div className="flex justify-center py-8">
+          <TbPokeball className="text-5xl text-gray-400 animate-spin" />
+        </div>
+      )}
+
+      {isFiltering && !loadingType && filteredPokemon.length === 0 && (
+        <p className="px-4 py-8 text-center text-text-muted">
+          No Pokémon found.
+        </p>
+      )}
+
       <div className="px-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {search
-          ? filteredPokemon.map((pokemon) => (
+        {isFiltering
+          ? !loadingType && filteredPokemon.map((pokemon) => (
             <FilteredCard key={pokemon.id} pokemon={pokemon} />
           ))
           : pokemonList.map((pokemon) => (
@@ -76,7 +131,7 @@ const ListCards = () => {
             />
           ))}
       </div>
-      {!search && (
+      {!isFiltering && (
         < section className="flex items-center">
           <div className="w-full p-4">
             <div className="relative overflow-hidden rounded-xl shadow-glow-pokemon bg-bg-card border border-border-subtle ">

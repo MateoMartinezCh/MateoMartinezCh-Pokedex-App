@@ -76,6 +76,9 @@ export const fetchPokemonTypesData = async (types) => {
 
 	return await Promise.all(promises);
 };
+export const fetchPokemonByType = (type) => {
+	return fetchFromAPI(`/type/${type}`);
+};
 export const fetchAllPokemon = () => {
 	return fetchFromAPI(`/pokemon?limit=3000`);
 };

@@ -22,6 +22,27 @@ export const getTypeStyles = (type) => {
 
 	return styles[type] || "";
 };
+export const POKEMON_TYPES = [
+	"normal",
+	"fire",
+	"water",
+	"grass",
+	"electric",
+	"ice",
+	"fighting",
+	"poison",
+	"ground",
+	"flying",
+	"psychic",
+	"bug",
+	"rock",
+	"ghost",
+	"dragon",
+	"dark",
+	"steel",
+	"fairy",
+];
+
 export function extractPokemonId(speciesUrl) {
 	const match = speciesUrl.match(/(\d+)\/$/);
 	return match ? match[1] : null;
