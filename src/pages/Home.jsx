@@ -1,6 +1,7 @@
 import { FiGithub } from "react-icons/fi";
-import ReactLogo from "../assets/ReactLogo.png";
-import Tailwind from "../assets/b.png";
+import ReactLogo from "../assets/React.webp";
+import Tailwind from "../assets/Tailwind.webp";
+import Mateo from "../assets/Mateo.jpg"
 
 const Home = () => {
   return (
@@ -71,10 +72,10 @@ const Home = () => {
           <div className="grid gap-8 mb-6 lg:mb-16 md:grid-cols-2">
 
             <div className="items-center bg-gray-50 rounded-lg shadow sm:flex dark:bg-gray-800 dark:border-gray-700">
-              <a href="https://www.linkedin.com/in/mateo-martínez-chazarra/">
+              <a href="https://www.linkedin.com/in/mateo-martinez-chazarra/">
                 <img
                   className="object-cover w-full rounded-base h-64 md:h-auto md:w-48 m-5"
-                  src="https://media.licdn.com/dms/image/v2/D4D03AQElOUM61Zo27g/profile-displayphoto-crop_800_800/B4DZrkFUxGIEAI-/0/1764763193801?e=1773273600&v=beta&t=PwPcYru0vAr_zb_ke6lwqo8XAoW6G6mgPjVDsFdCER4"
+                  src={Mateo}
                   alt="Foto de Mateo Martínez"
                 />
               </a>
@@ -143,7 +144,7 @@ const Home = () => {
                   Frontend Designer
                 </span>
                 <p className="mt-3 mb-4 font-light text-gray-500 dark:text-gray-400">
-                  Natalio designed all the pages with all its styles
+                  Natalio designed the first skeleton of most of the pages with its styles and color schema
                 </p>
                 <ul className="flex space-x-4 sm:mt-0">
 
