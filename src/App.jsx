@@ -2,6 +2,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Sidebar from "./components/Menus/Navbar";
 import Home from "./pages/Home";
 import Pokedex from "./pages/Pokedex";
+import Privacy from "./pages/Privacy";
 import Error404 from "./pages/errors/Error404";
 import ScrollTop from "./components/Functions/ScrollTop";
 import CardDetail from "./components/PokemonDetail/CardDetail";
@@ -33,6 +34,16 @@ const router = createBrowserRouter([
       <>
         <header><Sidebar /></header>
         <CardDetail />
+        <ScrollTop />
+      </>
+    ),
+  },
+  {
+    path: "/privacy",
+    element: (
+      <>
+        <header><Sidebar /></header>
+        <Privacy />
         <ScrollTop />
       </>
     ),
