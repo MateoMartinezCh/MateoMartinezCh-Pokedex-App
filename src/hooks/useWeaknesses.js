@@ -19,11 +19,11 @@ export const useWeaknesses = (types = []) => {
 					const relations = typeData.damage_relations;
 
 					relations.double_damage_from.forEach((t) => {
-						damageMap[t.name] = (damageMap[t.name] || 1) * 2;
+						damageMap[t.name] = (damageMap[t.name] ?? 1) * 2;
 					});
 
 					relations.half_damage_from.forEach((t) => {
-						damageMap[t.name] = (damageMap[t.name] || 1) * 0.5;
+						damageMap[t.name] = (damageMap[t.name] ?? 1) * 0.5;
 					});
 
 					relations.no_damage_from.forEach((t) => {
