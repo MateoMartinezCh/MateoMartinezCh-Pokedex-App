@@ -18,12 +18,19 @@ const ListCards = () => {
   const { pokemonList, totalResults, loading } = usePokemonList(page)
 
   const [search, setSearch] = useState("");
-  const [selectedType, setSelectedType] = useState("");
+  const [selectedTypes, setSelectedTypes] = useState([]);
   const { allPokemon } = useAllPokemon();
-  const { typeList, loading: loadingType } = usePokemonByType(selectedType);
+  const [typeA, typeB] = selectedTypes;
+  const { typeList: listA, loading: loadingA } = usePokemonByType(typeA);
+  const { typeList: listB, loading: loadingB } = usePokemonByType(typeB);
+  const loadingType = loadingA || loadingB;
+  // With two types, keep only Pokémon that have both
+  const typeList = typeB
+    ? listA.filter((p) => listB.some((q) => q.id === p.id))
+    : listA;
 
-  const isFiltering = Boolean(search || selectedType);
-  const basePokemon = selectedType ? typeList : allPokemon;
+  const isFiltering = Boolean(search || selectedTypes.length);
+  const basePokemon = selectedTypes.length ? typeList : allPokemon;
   const query = search.trim().toLowerCase();
 
   const filteredPokemon = isFiltering
@@ -37,7 +44,13 @@ const ListCards = () => {
     : [];
 
   const handleSelectType = (type) => {
-    setSelectedType((current) => (current === type ? "" : type));
+    setSelectedTypes((current) =>
+      current.includes(type)
+        ? current.filter((t) => t !== type)
+        : current.length < 2
+          ? [...current, type]
+          : [type]
+    );
   };
 
   if (loading) {
@@ -80,16 +93,16 @@ const ListCards = () => {
         <div className="flex flex-wrap justify-center gap-2 mt-4" role="group" aria-label="Filter by type">
           <button
             type="button"
-            onClick={() => setSelectedType("")}
-            aria-pressed={!selectedType}
+            onClick={() => setSelectedTypes([])}
+            aria-pressed={!selectedTypes.length}
             className={`px-3 pt-2.5 pb-2 leading-none text-xs font-medium rounded-md
               text-text-main bg-bg-card-button hover:bg-bg-card-button-hover border border-border-subtle
-              focus:outline-none ${!selectedType ? "ring-2 ring-accent" : ""}`}
+              focus:outline-none ${!selectedTypes.length ? "ring-2 ring-accent" : ""}`}
           >
             All
           </button>
           {POKEMON_TYPES.map((type) => {
-            const isActive = selectedType === type;
+            const isActive = selectedTypes.includes(type);
             return (
               <button
                 key={type}
@@ -98,7 +111,7 @@ const ListCards = () => {
                 aria-pressed={isActive}
                 className={`px-3 pt-2.5 pb-2 leading-none text-xs font-medium rounded-md transition
                   focus:outline-none ${getTypeStyles(capitalize(type))}
-                  ${isActive ? "ring-2 ring-accent scale-110" : selectedType ? "opacity-50 hover:opacity-100" : ""}`}
+                  ${isActive ? "ring-2 ring-accent scale-110" : selectedTypes.length ? "opacity-50 hover:opacity-100" : ""}`}
               >
                 {capitalize(type)}
               </button>
