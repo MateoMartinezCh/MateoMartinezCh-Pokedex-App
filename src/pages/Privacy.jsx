@@ -24,6 +24,7 @@ const Privacy = () => {
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 pt-32 pb-20 sm:px-6">
+      <title>Privacy & Cookies · PokeMosta</title>
       <Link to="/" className="text-text-muted underline hover:text-accent">Back to Home</Link>
       <h1 className="mt-6 mb-4 text-4xl font-extrabold tracking-tight text-text-main sm:text-5xl">
         Privacy &amp; Cookies

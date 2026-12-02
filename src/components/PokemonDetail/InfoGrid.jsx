@@ -16,7 +16,7 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
     const { priType, secType } = formatPokemonTypes(pokemonCard.types);
     return (
         <>
-            <div className="flex justify-between mb-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 mb-4">
                 <h1 className="text-5xl font-bold capitalize text-text-main">
                     {pokemonCard.name}
                 </h1>
@@ -29,7 +29,7 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
                 <p className="font-semibold text-xl text-text-main mb-2">Description</p>
                 <p className="font-regular text-lg text-text-secondary max-w-full">{description.replace(""," ")}</p>
             </div>
-            <div className="grid grid-cols-3 my-8">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 my-8">
                 <div className="flex items-stretch">
                     <div className="bg-bg-card shadow-glow-pokemon rounded-full inline-flex items-center p-5 me-4">
                         <FaWeightHanging className="text-text-main text-2xl" />
@@ -88,7 +88,7 @@ export function InfoGrid({ pokemonCard, description, category, pokemonSpecies })
                         Type
                     </p>
                     <div className="text-md font-medium capitalize">
-                        <div className="flex">
+                        <div className="flex flex-wrap gap-y-2">
                             <p
                                 className={`leading-none me-2 text-sm font-medium mr-2 px-3 pt-2.5 pb-2 rounded-md ${getTypeStyles(priType)}`}
                             >

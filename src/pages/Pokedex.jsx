@@ -2,7 +2,11 @@ import ListCarts from "../components/PokemonCard/ListCards";
 
 const Pokedex = () => {
   return (
-    <ListCarts />
+    <>
+      <title>Pokédex · PokeMosta</title>
+      <h1 className="sr-only">Pokédex</h1>
+      <ListCarts />
+    </>
   );
 };
 

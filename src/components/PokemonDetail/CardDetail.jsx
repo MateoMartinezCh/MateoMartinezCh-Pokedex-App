@@ -13,7 +13,7 @@ import usePokemonVarieties from "../../hooks/usePokemonVarieties";
 import PokemonVariants from "./PokemonVariants";
 import usePokemonForms from "../../hooks/usePokemonForms";
 import PokemonForms from "./PokemonForms";
-import { getPokemonImages } from "../../utils/pokemonUtils";
+import { capitalize, getPokemonImages } from "../../utils/pokemonUtils";
 
 function CardDetail() {
 
@@ -43,6 +43,7 @@ function CardDetail() {
 
 	return (
 		<>
+			<title>{`${capitalize(pokemonCard.name)} · PokeMosta`}</title>
 			<div className="w-full mx-auto lg:grid lg:grid-cols-5 p-4 gap-4 mb-4 pt-26">
 				<div className="shadow-glow-pokemon overflow-hidden relative col-span-2 bg-bg-card rounded-xl pb-4 flex justify-center items-center">
 					<div className="absolute top-4 right-4 left-4 z-20 flex justify-between items-center">

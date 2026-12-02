@@ -39,6 +39,7 @@ const TECHNOLOGIES = [
 const Home = () => {
   return (
     <>
+      <title>PokeMosta</title>
       <main>
         <section className="dark:bg-gray-900">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-32 pb-16 lg:grid-cols-2 lg:gap-16 lg:pt-44 lg:pb-24">

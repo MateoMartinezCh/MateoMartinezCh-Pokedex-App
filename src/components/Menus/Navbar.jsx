@@ -46,7 +46,7 @@ export default function Navbar() {
 
 							<span className="text-md">Pokedex</span>
 						</Link>
-						<DarkThemeToggle className="mr-8 dark:text-amber-500 text-amber-200 scale-[1.7]" />
+						<DarkThemeToggle className="p-1 sm:p-2.5 sm:mr-8 dark:text-amber-500 text-amber-200 scale-125 sm:scale-[1.7]" />
 					</div>
 				</div>
 			</div>
